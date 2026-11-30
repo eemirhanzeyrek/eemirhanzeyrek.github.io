@@ -221,21 +221,65 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, .82);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, .86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-height: 88vh;
-      max-width: 92vw;
+      max-height: 84vh;
+      max-width: calc(100vw - 120px);
       border-radius: 24px;
       box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 64px rgba(0, 0, 0, .6);
+      user-select: none;
+    }
+    .lightbox-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(20, 20, 22, .72);
+      color: #ededef;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, transform .15s;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .lightbox-btn:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); }
+    .lightbox-btn svg { width: 18px; height: 18px; }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+    .lightbox-close {
+      top: 20px;
+      right: 20px;
+      transform: none;
+      width: 38px;
+      height: 38px;
+    }
+    .lightbox-counter {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(237, 237, 239, .75);
+      background: rgba(20, 20, 22, .72);
+      border: 1px solid rgba(255, 255, 255, .12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
 
     @media (max-width: 560px) {
@@ -244,6 +288,9 @@
       .app-gallery img { height: 270px; border-radius: 16px; }
       .feature-grid { grid-template-columns: 1fr; }
       .resource-grid { grid-template-columns: 1fr; }
+      .lightbox img { max-width: calc(100vw - 32px); max-height: 78vh; border-radius: 18px; }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
     }
   </style>
 </head>
@@ -418,31 +465,58 @@
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
     <img src="" alt="" id="lightbox-img">
+    <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next screenshot">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
   </div>
 
   <script>
     (function () {
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
-      const images = document.querySelectorAll('#vonimo-gallery img');
+      const counter = document.getElementById('lightbox-counter');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      const closeBtn = document.getElementById('lightbox-close');
+      const images = Array.from(document.querySelectorAll('#vonimo-gallery img'));
+      let current = 0;
 
-      images.forEach(function (img) {
-        img.addEventListener('click', function () {
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
-          lightbox.classList.add('open');
-        });
-      });
+      function show(index) {
+        current = (index + images.length) % images.length;
+        lightboxImg.src = images[current].src;
+        lightboxImg.alt = images[current].alt;
+        counter.textContent = (current + 1) + ' / ' + images.length;
+        lightbox.classList.add('open');
+      }
 
       function close() {
         lightbox.classList.remove('open');
         lightboxImg.src = '';
       }
 
+      images.forEach(function (img, idx) {
+        img.addEventListener('click', function () { show(idx); });
+      });
+
+      prevBtn.addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
+      nextBtn.addEventListener('click', function (e) { e.stopPropagation(); show(current + 1); });
+      closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+      lightboxImg.addEventListener('click', function (e) { e.stopPropagation(); });
       lightbox.addEventListener('click', close);
+
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) close();
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'ArrowRight') show(current + 1);
       });
     })();
   </script>
