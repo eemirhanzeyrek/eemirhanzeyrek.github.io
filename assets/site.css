@@ -25,7 +25,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --bg: #fbfbfa;
     --bg-elev: rgba(0, 0, 0, 0.022);
     --bg-elev-hover: rgba(0, 0, 0, 0.04);
@@ -41,6 +41,23 @@
     --glow: rgba(99, 102, 241, 0.08);
     color-scheme: light;
   }
+}
+
+:root[data-theme="light"] {
+  --bg: #fbfbfa;
+  --bg-elev: rgba(0, 0, 0, 0.022);
+  --bg-elev-hover: rgba(0, 0, 0, 0.04);
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --text: #18181b;
+  --text-2: #52525b;
+  --text-3: #8a8a93;
+  --accent: #4f5bd5;
+  --green: #16a34a;
+  --amber: #b45309;
+  --nav-bg: rgba(251, 251, 250, 0.75);
+  --glow: rgba(99, 102, 241, 0.08);
+  color-scheme: light;
 }
 
 /* Reset */
@@ -88,7 +105,7 @@ img { display: block; max-width: 100%; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
 .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; cursor: default; user-select: none; }
 .nav-brand img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
-.nav-links { display: flex; gap: 4px; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a {
   font-size: 13.5px;
   color: var(--text-2);
@@ -98,6 +115,32 @@ img { display: block; max-width: 100%; }
 }
 .nav-links a:hover { color: var(--text); background: var(--bg-elev-hover); }
 .nav-links a[aria-current="page"] { color: var(--text); }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 4px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.theme-toggle:hover { color: var(--text); background: var(--bg-elev-hover); border-color: var(--border); }
+.theme-toggle svg { width: 15px; height: 15px; }
+.theme-toggle .icon-moon { display: none; }
+.theme-toggle .icon-sun { display: block; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-toggle .icon-sun { display: none; }
+  :root:not([data-theme="dark"]) .theme-toggle .icon-moon { display: block; }
+}
 
 /* ---------- Layout ---------- */
 main { padding: 48px 0 60px; }
