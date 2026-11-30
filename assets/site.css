@@ -337,8 +337,25 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 48px; font-size: 1
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 560px) {
+  .container { padding: 0 18px; }
+  .nav-brand { font-size: 13px; white-space: nowrap; }
+  .nav-links { gap: 2px; }
+  .nav-links a { font-size: 13px; padding: 6px 7px; white-space: nowrap; }
+  .theme-toggle { width: 30px; height: 30px; margin-left: 2px; }
   main { padding-top: 36px; }
   section { margin-bottom: 56px; }
   .stack { grid-template-columns: 1fr; }
