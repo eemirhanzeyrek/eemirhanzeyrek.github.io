@@ -6,8 +6,7 @@
   <title>Projects</title>
   <meta name="description" content="Open source projects and developer tools by Emirhan Zeyrek: untag, portonf, zedev-skill, and matlab-image-classification.">
   <link rel="canonical" href="https://eemirhanzeyrek.github.io/projects/">
-  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#fbfbfa">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -28,17 +27,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css?v=12">
-  <script src="../assets/theme.js?v=2"></script>
+  <script src="../assets/theme.js?v=3"></script>
 
   <style>
-    .projects-head { margin-bottom: 24px; }
-    .projects-head h1 {
-      font-size: clamp(28px, 4.5vw, 34px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
     .project-cards {
       display: flex;
       flex-direction: column;
@@ -96,26 +87,6 @@
       margin-top: 10px;
       text-align: justify;
     }
-
-    .project-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-    .project-card-foot .tags { margin-top: 0; }
-    .project-card-cta {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-3);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: color .15s;
-    }
-    .project-card:hover .project-card-cta { color: var(--text); }
 
     @media (max-width: 560px) {
       .project-card { padding: 18px; }
