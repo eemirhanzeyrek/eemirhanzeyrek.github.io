@@ -46,7 +46,7 @@
       <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Mecofi: File &amp; Media Converter</h1>
       <p class="text-lg md:text-xl font-semibold text-zinc-300">Privacy Policy</p>
       <div class="text-xs text-zinc-500 font-mono pt-1">
-        <span>Effective Date: November 2026</span> &bull; <span>Last Updated: November 2026</span>
+        <span>Effective Date: November 2026</span> &bull; <span>Last Updated: December 2026</span>
       </div>
     </header>
 
@@ -74,9 +74,9 @@
       <div class="space-y-1.5">
         <h2 class="text-base md:text-lg font-semibold text-white">2. 100% On-Device Processing &amp; Private iCloud Sync</h2>
         <ul class="text-zinc-400 list-disc pl-5 space-y-1.5 pt-1">
-          <li><strong>Local Processing &amp; Storage:</strong> All image conversions, document scans, PDF creations, audio extractions, and video compressions are executed strictly on your physical device using Apple&rsquo;s native frameworks (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">AVFoundation</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">Core Image</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">ImageIO</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">VisionKit</span>, and <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">SwiftData</span>). Your files are never uploaded to external servers or cloud transcoding services.</li>
+          <li><strong>Local Processing &amp; Storage:</strong> All image conversions, document scans, PDF creations, audio extractions, and video compressions are executed strictly on your physical device using Apple&rsquo;s native frameworks (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">AVFoundation</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">Core Image</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">ImageIO</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">VisionKit</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">PDFKit</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">WebKit</span> &mdash; used strictly offline for local document-to-PDF rendering &mdash; and <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">SwiftData</span>). Your files are never uploaded to external servers or cloud transcoding services.</li>
           <li><strong>Isolated Vault:</strong> Processed files reside exclusively within your device&rsquo;s isolated application sandbox directory.</li>
-          <li><strong>iCloud Sync:</strong> If enabled (Mecofi Pro), sync operations occur directly between your device and your personal Apple iCloud account via Apple&rsquo;s CloudKit Private Database. Your data is encrypted in transit and at rest by Apple. Nobody&mdash;including the developer&mdash;has access to your iCloud containers or files.</li>
+          <li><strong>iCloud Sync:</strong> If enabled (Mecofi Pro), sync operations occur directly between your device and your personal Apple iCloud account via Apple&rsquo;s private iCloud Drive (iCloud Documents) container. Your data is encrypted in transit and at rest by Apple. Nobody&mdash;including the developer&mdash;has access to your iCloud containers or files.</li>
         </ul>
       </div>
 
@@ -97,7 +97,7 @@
         <h2 class="text-base md:text-lg font-semibold text-white">4. No Third-Party Tracking &amp; No Analytics SDKs</h2>
         <ul class="text-zinc-400 list-disc pl-5 space-y-1.5 pt-1">
           <li>Mecofi contains zero third-party advertising frameworks, tracking libraries, or remote analytics SDKs (e.g., no Google Firebase, no Google Analytics, no Meta/Facebook SDK, no crash-reporting trackers).</li>
-          <li>In accordance with Apple&rsquo;s Privacy Manifest (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">PrivacyInfo.xcprivacy</span>), <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">NSPrivacyTracking</span> is set to <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">false</span>, and no tracking domains or collected data types are utilized.</li>
+          <li>Mecofi does not perform user tracking, connects to no tracking domains, and collects no user data types under Apple&rsquo;s App Privacy guidelines.</li>
           <li>Only standard local device preferences (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">UserDefaults</span>) are accessed for basic app settings (such as appearance mode and language selection).</li>
         </ul>
       </div>

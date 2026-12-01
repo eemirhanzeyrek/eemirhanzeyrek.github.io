@@ -46,7 +46,7 @@
       <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Mecofi: File &amp; Media Converter</h1>
       <p class="text-lg md:text-xl font-semibold text-zinc-300">Support &amp; FAQ</p>
       <div class="text-xs text-zinc-500 font-mono pt-1">
-        <span>Effective Date: November 2026</span> &bull; <span>Last Updated: November 2026</span>
+        <span>Effective Date: November 2026</span> &bull; <span>Last Updated: December 2026</span>
       </div>
     </header>
 
@@ -92,7 +92,7 @@
             <li><strong>Unlimited Document Scanner:</strong> Scan multi-page documents and receipts without the 3-page limit.</li>
             <li><strong>Unlimited Photos to PDF:</strong> Convert unlimited photos into clean, consolidated PDF files.</li>
             <li><strong>Batch Image Conversion:</strong> Convert multiple images simultaneously with no batch caps.</li>
-            <li><strong>Next-Gen Formats:</strong> Full support for modern HEIC and WebP conversion alongside JPEG and PNG.</li>
+            <li><strong>Next-Gen Formats:</strong> Output images to JPEG, PNG, and modern HEIC (with WebP supported as an input format, since WebP encoding is read-only on iOS).</li>
             <li><strong>Video Compression:</strong> Shrink video file sizes with presets for Sharing, 720p HD, and 1080p Full HD.</li>
             <li><strong>Biometric Vault Lock:</strong> Secure your private files and processed media with Face ID / Touch ID.</li>
             <li><strong>Private iCloud Sync:</strong> Keep your processed files and metadata seamlessly synced across your Apple devices.</li>
@@ -122,7 +122,7 @@
           </p>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
             <li>All conversions (photos, PDFs, documents, audio extraction, video compression) run locally using Apple&rsquo;s high-performance native frameworks (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">AVFoundation</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">Core Image</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">ImageIO</span>, and <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">VisionKit</span>).</li>
-            <li>Your documents, photos, audio files, and videos <strong>never</strong> leave your device.</li>
+            <li>Your documents, photos, audio files, and videos <strong>never</strong> leave your device unless you explicitly enable optional iCloud Sync, which backs them up solely to your personal Apple iCloud account.</li>
             <li>We do not operate external processing servers, cloud transcoding APIs, or third-party tracking databases.</li>
           </ul>
         </div>
@@ -134,7 +134,7 @@
             All processed files are securely stored inside your device&rsquo;s isolated local app sandbox (accessible through the in-app <strong>Vault</strong> tab).
           </p>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
-            <li>If you are a Pro user and choose to enable <strong>iCloud Sync</strong>, your data is encrypted and synced exclusively through your personal, private Apple CloudKit container tied to your own Apple ID.</li>
+            <li>If you are a Pro user and choose to enable <strong>iCloud Sync</strong>, your data is encrypted and synced exclusively through your personal, private Apple iCloud Drive container tied to your own Apple ID.</li>
             <li>Nobody&mdash;including the developer&mdash;has access to your documents, photos, or media files.</li>
           </ul>
         </div>
@@ -143,8 +143,8 @@
         <div class="space-y-1.5">
           <h3 class="text-base md:text-lg font-semibold text-white">5. What file formats does Mecofi support?</h3>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
-            <li><strong>Images:</strong> Convert between HEIC, JPEG, PNG, and WebP with customizable compression quality.</li>
-            <li><strong>Documents &amp; Scans:</strong> Apple VisionKit-powered multi-page scanner with automatic perspective correction, document edge detection, and PDF generation.</li>
+            <li><strong>Images:</strong> Convert images to JPEG, PNG, and HEIC with customizable compression quality (with WebP supported as an input format, since WebP encoding is read-only on iOS).</li>
+            <li><strong>Documents &amp; Scans:</strong> Apple VisionKit-powered multi-page scanner with automatic perspective correction, document edge detection, PDF generation, and Office Document conversion (Word, Excel, and PowerPoint files to PDF).</li>
             <li><strong>Media &amp; Audio:</strong> Extract crystal-clear audio tracks (M4A) from videos, or compress MP4/MOV videos with customizable bitrate presets.</li>
           </ul>
         </div>
