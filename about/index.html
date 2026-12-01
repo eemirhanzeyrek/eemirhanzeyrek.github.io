@@ -54,10 +54,14 @@
 
     <!-- HERO / ABOUT -->
     <section class="hero">
-      <img class="hero-avatar reveal" style="--i:0" src="../assets/images/me.jpeg" alt="Emirhan Zeyrek" width="72" height="72" fetchpriority="high">
-      <h1 class="reveal" style="--i:1">Emirhan Zeyrek</h1>
-      <p class="role reveal" style="--i:2">Software Engineer</p>
-      <p class="bio reveal" style="--i:3; max-width: 100%; text-align: justify;">
+      <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 24px;">
+        <img class="hero-avatar reveal" style="--i:0; margin-bottom: 0; flex-shrink: 0;" src="../assets/images/me.jpeg" alt="Emirhan Zeyrek" width="72" height="72" fetchpriority="high">
+        <div>
+          <h1 class="reveal" style="--i:1; font-size: clamp(24px, 4.2vw, 32px);">Emirhan Zeyrek</h1>
+          <p class="role reveal" style="--i:2; font-size: clamp(15px, 2.2vw, 17px); margin-top: 2px;">Software Engineer</p>
+        </div>
+      </div>
+      <p class="bio reveal" style="--i:3; margin-top: 0; max-width: 100%; text-align: justify;">
         I am a Software Engineer focused on building high-performance, scalable, and privacy-first products across mobile and web platforms.
       </p>
       <p class="bio reveal" style="--i:3; margin-top: 14px; max-width: 100%; text-align: justify;">
