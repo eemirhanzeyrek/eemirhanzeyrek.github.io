@@ -2,21 +2,21 @@
   var root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
-  if (saved === 'light' || saved === 'dark') {
-    root.setAttribute('data-theme', saved);
+  if (saved === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+  } else {
+    root.setAttribute('data-theme', 'light');
   }
 
   function currentTheme() {
-    var attr = root.getAttribute('data-theme');
-    if (attr === 'light' || attr === 'dark') return attr;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   function syncButton(btn) {
     if (!btn) return;
-    var isLight = currentTheme() === 'light';
-    btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-    btn.setAttribute('title', isLight ? 'Dark mode' : 'Light mode');
+    var isDark = currentTheme() === 'dark';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('title', isDark ? 'Light mode' : 'Dark mode');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -24,7 +24,7 @@
     if (!btn) return;
     syncButton(btn);
     btn.addEventListener('click', function () {
-      var next = currentTheme() === 'light' ? 'dark' : 'light';
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       syncButton(btn);
