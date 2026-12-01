@@ -88,14 +88,33 @@ img { display: block; max-width: 100%; }
 .nav-brand img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a {
+  position: relative;
   font-size: 13.5px;
   color: var(--text-2);
   padding: 6px 12px;
   border-radius: 8px;
-  transition: color .15s, background .15s;
+  transition: color .18s ease, background .18s ease, transform .15s ease;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform .26s cubic-bezier(0.22, 1, 0.36, 1), opacity .2s ease;
 }
 .nav-links a:hover { color: var(--text); background: var(--bg-elev-hover); }
-.nav-links a[aria-current="page"] { color: var(--text); }
+.nav-links a:hover::after { transform: scaleX(1); opacity: 0.4; }
+.nav-links a:active { transform: scale(0.96); }
+.nav-links a:active::after { transform: scaleX(1); opacity: 0.85; }
+.nav-links a[aria-current="page"] { color: var(--text); font-weight: 500; }
+.nav-links a[aria-current="page"]::after { transform: scaleX(1); opacity: 1; }
 
 .theme-toggle {
   display: inline-flex;
@@ -332,6 +351,7 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 48px; font-size: 1
   .nav-brand { font-size: 13px; white-space: nowrap; }
   .nav-links { gap: 2px; }
   .nav-links a { font-size: 13px; padding: 6px 7px; white-space: nowrap; }
+  .nav-links a::after { left: 7px; right: 7px; }
   .theme-toggle { width: 30px; height: 30px; margin-left: 2px; }
   main { padding-top: 36px; }
   section { margin-bottom: 56px; }
