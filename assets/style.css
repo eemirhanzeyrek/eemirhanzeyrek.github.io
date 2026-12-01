@@ -353,3 +353,38 @@ img, svg {
   .md\:text-5xl { font-size: 3rem; line-height: 1; }
 }
 
+
+/* Light mode support synced with assets/theme.js (default light, [data-theme="dark"] for dark) */
+:root:not([data-theme="dark"]) {
+  color-scheme: light;
+}
+:root:not([data-theme="dark"]) body.bg-brandDark {
+  background-color: #fbfbfa !important;
+  color: #3f3f46 !important;
+}
+:root:not([data-theme="dark"]) .text-white {
+  color: #18181b !important;
+}
+:root:not([data-theme="dark"]) .text-zinc-300 {
+  color: #3f3f46 !important;
+}
+:root:not([data-theme="dark"]) .text-zinc-400 {
+  color: #52525b !important;
+}
+:root:not([data-theme="dark"]) .text-zinc-500 {
+  color: #71717a !important;
+}
+:root:not([data-theme="dark"]) .border-zinc-800 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+:root:not([data-theme="dark"]) .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: #27272a !important;
+}
+:root:not([data-theme="dark"]) .hover\:text-white:hover {
+  color: #18181b !important;
+}
+:root:not([data-theme="dark"]) .hover\:text-cyan-400:hover,
+:root:not([data-theme="dark"]) .hover\:text-emerald-400:hover {
+  color: #4f5bd5 !important;
+}
