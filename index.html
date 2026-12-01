@@ -35,7 +35,48 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css?v=11">
   <script src="assets/theme.js"></script>
-  <style>.card p { text-align: justify; }</style>
+  <style>
+    .card p { text-align: justify; }
+    .projects-grid,
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .projects-grid .card,
+    .apps-grid .card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .app-grid-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-grid-head img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      object-fit: cover;
+      box-shadow: 0 0 0 1px var(--border);
+      flex-shrink: 0;
+    }
+    .app-grid-meta { flex: 1; min-width: 0; }
+    .app-grid-sub { font-size: 13px; color: var(--text-3); margin-top: 1px; }
+    .app-grid-arrow {
+      color: var(--text-3);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      transition: transform .2s, color .2s;
+    }
+    .apps-grid .card:hover .app-grid-arrow { color: var(--text); transform: translateX(3px); }
+    @media (max-width: 560px) {
+      .projects-grid,
+      .apps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -87,33 +128,39 @@
         <h2 class="section-title">Apps</h2>
         <a href="apps/" class="section-link">All apps &rarr;</a>
       </div>
-      <div class="app-list">
-        <a href="apps/mecofi/" class="app-row">
-          <img src="assets/images/mecofi/mecofi-icon.jpg" alt="Mecofi icon" width="52" height="52">
-          <div class="meta">
-            <div class="name">Mecofi</div>
-            <div class="desc">File &amp; Media Converter</div>
+      <div class="apps-grid">
+        <a href="apps/mecofi/" class="card">
+          <div class="app-grid-head">
+            <img src="assets/images/mecofi/mecofi-icon.jpg" alt="Mecofi icon" width="44" height="44">
+            <div class="app-grid-meta">
+              <div class="card-title">Mecofi</div>
+              <div class="app-grid-sub">File &amp; Media Converter</div>
+            </div>
+            <svg class="app-grid-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
-          <span class="badge"><span class="dot amber"></span>In Review</span>
-          <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <div style="margin-top: auto; padding-top: 14px;"><span class="badge"><span class="dot amber"></span>In Review</span></div>
         </a>
-        <a href="apps/vonimo/" class="app-row">
-          <img src="assets/images/vonimo/vonimo-icon.png" alt="Vonimo icon" width="52" height="52">
-          <div class="meta">
-            <div class="name">Vonimo</div>
-            <div class="desc">Vocabulary Builder</div>
+        <a href="apps/vonimo/" class="card">
+          <div class="app-grid-head">
+            <img src="assets/images/vonimo/vonimo-icon.png" alt="Vonimo icon" width="44" height="44">
+            <div class="app-grid-meta">
+              <div class="card-title">Vonimo</div>
+              <div class="app-grid-sub">Vocabulary Builder</div>
+            </div>
+            <svg class="app-grid-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
-          <span class="badge"><span class="dot"></span>App Store</span>
-          <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <div style="margin-top: auto; padding-top: 14px;"><span class="badge"><span class="dot"></span>App Store</span></div>
         </a>
-        <a href="apps/subsoi/" class="app-row">
-          <img src="assets/images/subsoi/subsoi-icon.jpg" alt="Subsoi icon" width="52" height="52">
-          <div class="meta">
-            <div class="name">Subsoi</div>
-            <div class="desc">Subscription Tracker</div>
+        <a href="apps/subsoi/" class="card">
+          <div class="app-grid-head">
+            <img src="assets/images/subsoi/subsoi-icon.jpg" alt="Subsoi icon" width="44" height="44">
+            <div class="app-grid-meta">
+              <div class="card-title">Subsoi</div>
+              <div class="app-grid-sub">Subscription Tracker</div>
+            </div>
+            <svg class="app-grid-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
-          <span class="badge"><span class="dot"></span>App Store</span>
-          <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <div style="margin-top: auto; padding-top: 14px;"><span class="badge"><span class="dot"></span>App Store</span></div>
         </a>
       </div>
     </section>
@@ -124,14 +171,14 @@
         <h2 class="section-title">Projects</h2>
         <a href="projects/" class="section-link">All projects &rarr;</a>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="projects-grid">
         <a href="https://github.com/eemirhanzeyrek/untag" target="_blank" rel="noopener noreferrer" class="card">
           <div class="card-top">
             <span class="card-title">untag</span>
             <svg class="ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
           </div>
           <p>Fast, zero-dependency metadata stripper for JPEG, PNG, WebP, PDF, Office docs, and OS attributes on macOS, Linux, and Windows with a TUI and CLI.</p>
-          <div class="tags"><span class="tag">Go</span><span class="tag">TUI</span><span class="tag">CLI</span><span class="tag">MIT License</span></div>
+          <div style="margin-top: auto; padding-top: 14px;"><span class="badge">Open Source</span></div>
         </a>
         <a href="https://github.com/eemirhanzeyrek/portonf" target="_blank" rel="noopener noreferrer" class="card">
           <div class="card-top">
@@ -139,7 +186,7 @@
             <svg class="ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
           </div>
           <p>Cross-platform Rust TUI to inspect active ports, detect developer projects, and safely stop processes.</p>
-          <div class="tags"><span class="tag">Rust</span><span class="tag">TUI</span><span class="tag">CLI</span><span class="tag">MIT License</span></div>
+          <div style="margin-top: auto; padding-top: 14px;"><span class="badge">Open Source</span></div>
         </a>
         <a href="https://github.com/eemirhanzeyrek/zedev-skill" target="_blank" rel="noopener noreferrer" class="card">
           <div class="card-top">
@@ -147,7 +194,15 @@
             <svg class="ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
           </div>
           <p>Design, build, and ship without rejections. Universal UI/UX, clean code, and automated App Store, Play, and Web pre-flight audits for AI coding agents.</p>
-          <div class="tags"><span class="tag">AI Agents</span><span class="tag">UI/UX</span><span class="tag">Audits</span><span class="tag">MIT License</span></div>
+          <div style="margin-top: auto; padding-top: 14px;"><span class="badge">Open Source</span></div>
+        </a>
+        <a href="https://github.com/eemirhanzeyrek/matlab-image-classification" target="_blank" rel="noopener noreferrer" class="card">
+          <div class="card-top">
+            <span class="card-title">matlab-image-classification</span>
+            <svg class="ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
+          </div>
+          <p>Image classification app in MATLAB featuring a custom CNN, AlexNet transfer learning, preprocessing utilities, and a GUI for model inference.</p>
+          <div style="margin-top: auto; padding-top: 14px;"><span class="badge">Open Source</span></div>
         </a>
       </div>
     </section>
