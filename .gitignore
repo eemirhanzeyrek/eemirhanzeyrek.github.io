@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows & Linux
+Thumbs.db
+Desktop.ini
+*~
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+
+# AI / Local Agent Configs
+.claude/
+.cursor/
+.gemini/
+
+# Environment & Secrets
+.env
+.env.*
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+
+# Dependencies & Caches (if local tooling is used)
+node_modules/
+__pycache__/
+*.pyc
