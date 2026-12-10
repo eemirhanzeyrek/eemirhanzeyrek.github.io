@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuaclo — Photo Privacy</title>
+  <meta name="description" content="Nuaclo is a privacy-first offline photo redaction and metadata stripping app for iOS. Hide sensitive details, strip GPS and EXIF data, and add custom watermarks 100% on-device.">
+  <link rel="canonical" href="https://eemirhanzeyrek.github.io/apps/nuaclo/">
+  <meta name="theme-color" content="#fbfbfa">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Emirhan Zeyrek">
+  <meta property="og:url" content="https://eemirhanzeyrek.github.io/apps/nuaclo/">
+  <meta property="og:title" content="Nuaclo: Photo Privacy for iOS">
+  <meta property="og:description" content="Hide sensitive details, strip hidden EXIF and GPS metadata, and add custom watermarks 100% offline and on-device.">
+  <meta property="og:image" content="https://eemirhanzeyrek.github.io/assets/images/og-card.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=4">
+  <link rel="apple-touch-icon" href="../../assets/images/me.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css?v=14">
+  <script src="../../assets/theme.js?v=3"></script>
+
+  <style>
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-3);
+      margin-bottom: 28px;
+      transition: color .15s, transform .15s;
+    }
+    .back-link:hover { color: var(--text); }
+    .back-link svg { width: 14px; height: 14px; transition: transform .15s; }
+    .back-link:hover svg { transform: translateX(-2px); }
+
+    .app-hero-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .app-hero-icon-placeholder {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 1px var(--border-strong), 0 12px 32px rgba(0, 0, 0, .24);
+      flex-shrink: 0;
+      transition: transform .35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .app-hero-icon-placeholder:hover { transform: scale(1.04); }
+    .app-hero-icon-placeholder svg { width: 32px; height: 32px; }
+    .app-hero-meta { flex: 1; min-width: 0; }
+    .app-hero-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .app-hero-meta h1 {
+      font-size: clamp(26px, 4.5vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .app-hero-sub {
+      font-size: 15.5px;
+      color: var(--text-3);
+      font-weight: 500;
+      margin-top: 3px;
+      letter-spacing: -0.01em;
+    }
+    .app-hero-desc {
+      color: var(--text-2);
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-top: 22px;
+      max-width: 100%;
+      text-align: justify;
+    }
+    .app-hero-desc strong { color: var(--text); font-weight: 500; }
+
+    .btn-disabled {
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      background: var(--bg-elev);
+      cursor: default;
+      user-select: none;
+    }
+
+    /* Feature highlights grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .feature-item {
+      background: var(--bg);
+      padding: 20px;
+      transition: background .15s;
+    }
+    .feature-item:hover { background: var(--bg-elev); }
+    .feature-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .feature-item p {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    /* Pricing callout card */
+    .pro-card {
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .pro-card-text { flex: 1; min-width: 240px; }
+    .pro-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .pro-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .pro-card p {
+      font-size: 13.5px;
+      color: var(--text-2);
+      margin-top: 6px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    /* Resource links grid */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      transition: border-color .15s, background .15s;
+    }
+    .resource-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elev-hover);
+    }
+    .resource-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .resource-title { font-size: 14px; font-weight: 500; color: var(--text); }
+    .resource-card svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-3);
+      transition: transform .2s, color .2s;
+      flex-shrink: 0;
+    }
+    .resource-card:hover svg { transform: translateX(2px); color: var(--text); }
+    .resource-sub { font-size: 12.5px; color: var(--text-3); line-height: 1.45; }
+
+    @media (max-width: 560px) {
+      .app-hero-head { gap: 14px; }
+      .app-hero-icon-placeholder { width: 62px; height: 62px; border-radius: 15px; }
+      .app-hero-icon-placeholder svg { width: 26px; height: 26px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .resource-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand">
+        <span>Emirhan Zeyrek</span>
+      </div>
+      <div class="nav-links">
+        <a href="../../">Home</a>
+        <a href="../" aria-current="page">Apps</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../about/">About</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 48px;">
+
+    <!-- HERO -->
+    <section class="reveal" style="--i:0">
+      <a href="../" class="back-link">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Back to Apps
+      </a>
+
+      <div class="app-hero-head">
+        <div class="app-hero-icon-placeholder" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.5 9.2-7 10.5C8.5 20.2 5 16 5 11V6l7-3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8L15 10"/>
+          </svg>
+        </div>
+        <div class="app-hero-meta">
+          <div class="app-hero-title-row">
+            <h1>Nuaclo</h1>
+            <span class="badge"><span class="dot amber"></span>In Review</span>
+          </div>
+          <div class="app-hero-sub">Photo Privacy</div>
+        </div>
+      </div>
+
+      <p class="app-hero-desc">
+        Offline-first <strong>photo privacy and redaction</strong> app designed to hide sensitive details, strip hidden EXIF and GPS metadata, and add custom watermarks before you share. Powered entirely by Apple Vision and Core Image with zero cloud uploads.
+      </p>
+
+      <div class="actions">
+        <span class="btn btn-disabled" aria-disabled="true">
+          <span class="dot amber"></span>
+          Coming Soon on App Store
+        </span>
+        <a href="support.html" class="btn btn-ghost">Support &amp; FAQ</a>
+      </div>
+    </section>
+
+    <!-- KEY FEATURES -->
+    <section class="reveal" style="--i:1">
+      <div class="section-head">
+        <h2 class="section-title">Highlights</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3>One-Tap Smart Detection</h3>
+          <p>Automatically detect IBANs, national IDs, faces, barcodes, and sensitive text locally using Apple Vision.</p>
+        </div>
+        <div class="feature-item">
+          <h3>EXIF &amp; GPS Metadata Stripping</h3>
+          <p>Permanently strip hidden GPS location coordinates, EXIF camera details, and device model metadata from every exported copy.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Flexible Redaction Styles</h3>
+          <p>Hide sensitive areas with clean solid blocks, Pixelate, Face Blur, Quick Privacy Presets, and manual Brush strokes.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Custom &amp; Purpose Watermarks</h3>
+          <p>Protect shared documents with custom text watermarks, date stamps, and tiled diagonal grids rendered on-device.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Safe Non-Destructive Workflow</h3>
+          <p>Always exports a clean, sanitized copy without modifying your originals, with optional iOS-confirmed original deletion.</p>
+        </div>
+        <div class="feature-item">
+          <h3>100% Offline &amp; Zero Tracking</h3>
+          <p>All processing runs locally via Vision, Core Image, and ImageIO. No accounts, no analytics SDKs, and zero cloud uploads.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING PHILOSOPHY -->
+    <section class="reveal" style="--i:2">
+      <div class="section-head">
+        <h2 class="section-title">Nuaclo Pro</h2>
+      </div>
+      <div class="pro-card">
+        <div class="pro-card-text">
+          <span class="pro-pill">ONE-TIME LIFETIME PURCHASE</span>
+          <h3>Pay once, keep forever.</h3>
+          <p>No recurring subscription fees or auto-renewals. Unlock One-Tap Smart Detection, Quick Privacy Presets, Batch Processing for up to 20 photos at once, Custom and Purpose Watermarks, and Advanced Redaction Styles with a single purchase.</p>
+        </div>
+        <span class="badge"><span class="dot amber"></span>In Review</span>
+      </div>
+    </section>
+
+    <!-- RESOURCES & LEGAL -->
+    <section class="reveal" style="--i:3; margin-bottom: 32px;">
+      <div class="section-head">
+        <h2 class="section-title">Resources &amp; Legal</h2>
+      </div>
+      <div class="resource-grid">
+        <a href="support.html" class="resource-card">
+          <div class="resource-top">
+            <span class="resource-title">Support &amp; FAQ</span>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <span class="resource-sub">Help center, answers, and direct contact.</span>
+        </a>
+        <a href="privacy.html" class="resource-card">
+          <div class="resource-top">
+            <span class="resource-title">Privacy Policy</span>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <span class="resource-sub">Zero surveillance &amp; on-device processing.</span>
+        </a>
+        <a href="terms.html" class="resource-card">
+          <div class="resource-top">
+            <span class="resource-title">Terms of Use</span>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <span class="resource-sub">License terms &amp; App Store purchases.</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Emirhan Zeyrek</p>
+      <div class="footer-links">
+        <a href="mailto:contactemirhanzeyrek@gmail.com" aria-label="Email" title="Email">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+        <a href="https://github.com/eemirhanzeyrek" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/eemirhanzeyrek/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="https://apps.apple.com/us/developer/emirhan-zeyrek/id6822862891" target="_blank" rel="noopener noreferrer" aria-label="App Store" title="App Store">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
