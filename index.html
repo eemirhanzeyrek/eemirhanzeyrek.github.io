@@ -35,59 +35,148 @@
   <link rel="stylesheet" href="assets/site.css?v=14">
   <script src="assets/theme.js?v=3"></script>
   <style>
-    .app-cards {
-      display: flex;
-      flex-direction: column;
+    :root { --maxw: 840px; }
+
+    /* Hero */
+    .home-hero {
+      position: relative;
+      padding: 24px 0 8px;
+      margin-bottom: 40px;
+    }
+    .home-hero::before {
+      content: '';
+      position: absolute;
+      inset: -40px -24px auto -24px;
+      height: 380px;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.6;
+    }
+    .home-hero h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .hero-accent {
+      background: linear-gradient(90deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .home-hero .lead {
+      color: var(--text-2);
+      font-size: 16.5px;
+      line-height: 1.65;
+      margin-top: 20px;
+      max-width: 560px;
+      text-align: justify;
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 72px;
+    }
+    .stat-cell {
+      background: var(--bg);
+      padding: 18px 20px;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+
+    /* Apps 3-Column Grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
     .app-card {
-      display: block;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       padding: 22px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--bg-elev);
       transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
+    .app-card::before,
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at 50% 0%, var(--glow), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .app-card > *,
+    .project-card > * {
+      position: relative;
+      z-index: 1;
+    }
     .app-card:hover {
       border-color: var(--border-strong);
       background: var(--bg-elev-hover);
       transform: translateY(-2px);
     }
+    .app-card:hover::before,
+    .project-card:hover::before {
+      opacity: 1;
+    }
     .app-card-top {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
     .app-card-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 15px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
       object-fit: cover;
-      box-shadow: 0 0 0 1px var(--border), 0 6px 20px rgba(0, 0, 0, .22);
+      box-shadow: 0 0 0 1px var(--border), 0 6px 18px rgba(0, 0, 0, .18);
       flex-shrink: 0;
     }
     .app-card-titles { flex: 1; min-width: 0; }
-    .app-card-name-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .app-card-titles .badge { margin-top: 6px; }
     .app-card-titles h3 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
     .app-card-sub {
       color: var(--text-3);
-      font-size: 13.5px;
+      font-size: 13px;
       margin-top: 2px;
     }
     .app-card-arrow {
       color: var(--text-3);
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
       transition: transform .2s ease, color .2s ease;
     }
@@ -97,20 +186,64 @@
     }
     .app-card-desc {
       color: var(--text-2);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.6;
       margin-top: 14px;
+      flex: 1;
+      text-align: justify;
+    }
+    .app-card .tags { margin-top: 14px; }
+
+    /* Principles 3-Column Grid */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .principle {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-elev);
+    }
+    .principle-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .principle-icon svg { width: 18px; height: 18px; }
+    .principle h3 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .principle p {
+      color: var(--text-2);
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin-top: 6px;
       text-align: justify;
     }
 
-    .project-cards {
-      display: flex;
-      flex-direction: column;
+    /* Projects 3-Column Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
     .project-card {
-      display: block;
-      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--bg-elev);
@@ -121,20 +254,14 @@
       background: var(--bg-elev-hover);
       transform: translateY(-2px);
     }
-    .project-card-row {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .project-card-body { flex: 1; min-width: 0; }
     .project-cover {
-      width: 196px;
-      flex-shrink: 0;
+      width: 100%;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg);
       aspect-ratio: 1376 / 768;
+      margin-bottom: 14px;
     }
     .project-cover img {
       width: 100%;
@@ -143,28 +270,28 @@
       transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .project-card:hover .project-cover img { transform: scale(1.03); }
+    .project-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
     .project-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-    .project-card-name-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
     }
     .project-card h3 {
-      font-size: 18px;
+      font-size: 16.5px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
     .project-card-ext {
       color: var(--text-3);
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
       transition: transform .2s ease, color .2s ease;
     }
@@ -174,19 +301,59 @@
     }
     .project-card-desc {
       color: var(--text-2);
-      font-size: 14px;
-      line-height: 1.6;
-      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-top: 8px;
+      flex: 1;
       text-align: justify;
+    }
+    .project-card .tags { margin-top: 14px; }
+
+    /* Closing Contact CTA */
+    .contact-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 26px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-elev);
+    }
+    .contact-cta h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .contact-cta p {
+      color: var(--text-2);
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
+    .contact-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 760px) {
+      .app-grid { grid-template-columns: repeat(2, 1fr); }
+      .principles-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-cta { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 560px) {
+      .home-hero { padding-top: 12px; margin-bottom: 32px; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 56px; }
+      .app-grid { grid-template-columns: 1fr; }
       .app-card { padding: 18px; }
-      .app-card-icon { width: 52px; height: 52px; border-radius: 13px; }
+      .app-card-icon { width: 50px; height: 50px; border-radius: 12px; }
       .app-card-arrow { display: none; }
-      .project-card { padding: 18px; }
-      .project-card-row { flex-direction: column; align-items: stretch; gap: 14px; }
-      .project-cover { width: 100%; border-radius: 8px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact-cta { padding: 20px; }
+      .contact-cta-actions { width: 100%; flex-wrap: wrap; }
     }
   </style>
 
@@ -208,9 +375,9 @@
 
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand">
+      <a href="./" class="nav-brand">
         <span>Emirhan Zeyrek</span>
-      </div>
+      </a>
       <div class="nav-links">
         <a href="./" aria-current="page">Home</a>
         <a href="apps/">Apps</a>
@@ -226,136 +393,226 @@
 
   <main class="container" style="padding-top: 48px;">
 
-    <!-- INTRO -->
-    <section class="hero reveal" style="--i:0; margin-bottom: 48px;">
-      <h1 class="sr-only">Emirhan Zeyrek &mdash; Software Engineer</h1>
-      <p class="bio" style="font-size: 15px; margin-top: 0; max-width: 100%; line-height: 1.65; text-align: justify;">
-        Designing and engineering <strong>fast, private, and reliable software</strong> across native iOS apps, full-stack web applications, and open-source developer tools. Every project is built with careful attention to system architecture, user privacy, and the small details that make everyday software a pleasure to use.
+    <!-- HERO -->
+    <section class="home-hero reveal" style="--i:0;">
+      <h1>Software that respects<br><span class="hero-accent">your privacy.</span></h1>
+      <p class="lead">
+        Offline-first iOS apps and open-source developer tools. No ads, no tracking, no accounts. Just fast, focused software that works on your device.
       </p>
+      <div class="actions">
+        <a href="apps/" class="btn btn-ghost">Explore Apps</a>
+        <a href="projects/" class="btn btn-ghost">Explore Projects</a>
+        <a href="https://apps.apple.com/us/developer/emirhan-zeyrek/id6822862891" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+          View on App Store
+        </a>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats reveal" style="--i:1;">
+      <div class="stat-cell">
+        <div class="stat-num">5</div>
+        <div class="stat-label">iOS apps</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Open-source tools</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Trackers or ads</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">On-device processing</div>
+      </div>
+    </div>
+
+    <!-- PRINCIPLES -->
+    <section class="reveal" style="--i:2;">
+      <div class="section-head">
+        <h2 class="section-title">Principles</h2>
+      </div>
+      <div class="principles-grid">
+        <div class="principle">
+          <div class="principle-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <h3>Private by default</h3>
+          <p>Your data stays on your device. No accounts, no analytics, no third-party SDKs.</p>
+        </div>
+        <div class="principle">
+          <div class="principle-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 2l20 20M8.53 16.11a6 6 0 016.95 0M5 12.55a11 11 0 015.17-2.39M10.71 5.05A16 16 0 0122.58 9M1.42 9a15.91 15.91 0 014.7-2.88M12 20h.01"/></svg>
+          </div>
+          <h3>Offline-first</h3>
+          <p>Every core feature works without a connection, fast and reliable anywhere.</p>
+        </div>
+        <div class="principle">
+          <div class="principle-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path stroke-linecap="round" d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </div>
+          <h3>Native craft</h3>
+          <p>Built with platform-native tools for smooth performance and attention to detail.</p>
+        </div>
+      </div>
     </section>
 
     <!-- APPS -->
-    <section class="reveal" style="--i:1">
+    <section class="reveal" style="--i:3;">
       <div class="section-head">
         <h2 class="section-title">Apps</h2>
         <a href="apps/" class="section-link">All apps &rarr;</a>
       </div>
-      <div class="app-cards">
-        <a href="apps/chessiy/" class="app-card">
+
+      <div class="app-grid">
+        <a href="apps/subsoi/" class="app-card">
           <div class="app-card-top">
-            <img src="assets/images/apps/chessiy/chessiy-icon.png?v=2" alt="Chessiy icon" class="app-card-icon" width="60" height="60">
+            <img src="assets/images/apps/subsoi/subsoi-icon.jpg" alt="Subsoi icon" class="app-card-icon" width="56" height="56">
             <div class="app-card-titles">
-              <div class="app-card-name-row">
-                <h3>Chessiy</h3>
-                <span class="badge"><span class="dot amber"></span>In Review</span>
-              </div>
-              <div class="app-card-sub">Offline Chess</div>
+              <h3>Subsoi</h3>
+              <span class="badge"><span class="dot"></span>App Store</span>
             </div>
             <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
           <p class="app-card-desc">
-            100% offline-first chess app with a FIDE-compliant rules engine, 3-level on-device AI, local Pass &amp; Play, handcrafted character themes, and zero ads or tracking.
+            Manage and optimize recurring expenses in one clean place with smart renewal alerts, spending insights, private iCloud Sync, and 100% on-device privacy.
           </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">Renewal Alerts</span>
+            <span class="tag">iCloud Sync</span>
+          </div>
         </a>
+
+        <a href="apps/vonimo/" class="app-card">
+          <div class="app-card-top">
+            <img src="assets/images/apps/vonimo/vonimo-icon.png" alt="Vonimo icon" class="app-card-icon" width="56" height="56">
+            <div class="app-card-titles">
+              <h3>Vonimo</h3>
+              <span class="badge"><span class="dot"></span>App Store</span>
+            </div>
+            <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <p class="app-card-desc">
+            Master 1,200+ curated words across CEFR levels A1 to C2 with Smart Flashcards, Survival &amp; Sprint modes, offline native pronunciations, and private iCloud Sync.
+          </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">CEFR A1-C2</span>
+            <span class="tag">iCloud Sync</span>
+          </div>
+        </a>
+
         <a href="apps/nuaclo/" class="app-card">
           <div class="app-card-top">
-            <img src="assets/images/apps/nuaclo/nuaclo-icon.png" alt="Nuaclo icon" class="app-card-icon" width="60" height="60">
+            <img src="assets/images/apps/nuaclo/nuaclo-icon.png" alt="Nuaclo icon" class="app-card-icon" width="56" height="56">
             <div class="app-card-titles">
-              <div class="app-card-name-row">
-                <h3>Nuaclo</h3>
-                <span class="badge"><span class="dot"></span>App Store</span>
-              </div>
-              <div class="app-card-sub">Photo Privacy</div>
+              <h3>Nuaclo</h3>
+              <span class="badge"><span class="dot"></span>App Store</span>
             </div>
             <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
           <p class="app-card-desc">
             Offline-first photo privacy and redaction app to hide sensitive details with Vision smart detection, strip hidden EXIF and GPS metadata, and add custom watermarks on-device.
           </p>
-        </a>
-        <a href="apps/mecofi/" class="app-card">
-          <div class="app-card-top">
-            <img src="assets/images/apps/mecofi/mecofi-icon.jpg" alt="Mecofi icon" class="app-card-icon" width="60" height="60">
-            <div class="app-card-titles">
-              <div class="app-card-name-row">
-                <h3>Mecofi</h3>
-                <span class="badge"><span class="dot amber"></span>In Review</span>
-              </div>
-              <div class="app-card-sub">File &amp; Media Converter</div>
-            </div>
-            <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">Offline-First</span>
+            <span class="tag">Zero Tracking</span>
           </div>
-          <p class="app-card-desc">
-            All-in-one offline utility to convert images (HEIC, PNG, JPEG, WebP), compress videos, scan documents to PDF, and protect files inside a biometric local Vault.
-          </p>
         </a>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section class="reveal" style="--i:2; margin-bottom: 32px;">
+    <section class="reveal" style="--i:4;">
       <div class="section-head">
         <h2 class="section-title">Projects</h2>
         <a href="projects/" class="section-link">All projects &rarr;</a>
       </div>
-      <div class="project-cards">
-        <a href="https://github.com/eemirhanzeyrek/packtra" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-card-row">
-            <div class="project-cover">
-              <img src="assets/images/projects/packtra.png" alt="packtra preview" width="1376" height="768" loading="lazy">
+      <div class="project-grid">
+        <a href="https://github.com/eemirhanzeyrek/zedev-skill" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-cover">
+            <img src="assets/images/projects/zedev-skill.jpg" alt="zedev-skill preview" width="1376" height="768" loading="lazy">
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <h3>zedev-skill</h3>
+              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
             </div>
-            <div class="project-card-body">
-              <div class="project-card-top">
-                <div class="project-card-name-row">
-                  <h3>packtra</h3>
-                  <span class="badge">Open Source</span>
-                </div>
-                <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
-              </div>
-              <p class="project-card-desc">
-                A lightweight, cross-platform Rust TUI for monitoring live per-process network traffic (RX/TX) directly from your terminal.
-              </p>
+            <p class="project-card-desc">
+              Design, build, and ship without rejections. Universal UI/UX, clean code, and automated App Store, Play, and Web pre-flight audits for AI coding agents.
+            </p>
+            <div class="tags">
+              <span class="tag">AI Agents</span>
+              <span class="tag">UI/UX</span>
+              <span class="tag">Store Audits</span>
             </div>
           </div>
         </a>
+
         <a href="https://github.com/eemirhanzeyrek/untag" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-card-row">
-            <div class="project-cover">
-              <img src="assets/images/projects/untag.jpg" alt="untag preview" width="1376" height="768" loading="lazy">
+          <div class="project-cover">
+            <img src="assets/images/projects/untag.jpg" alt="untag preview" width="1376" height="768" loading="lazy">
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <h3>untag</h3>
+              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
             </div>
-            <div class="project-card-body">
-              <div class="project-card-top">
-                <div class="project-card-name-row">
-                  <h3>untag</h3>
-                  <span class="badge">Open Source</span>
-                </div>
-                <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
-              </div>
-              <p class="project-card-desc">
-                Fast, zero-dependency metadata stripper for JPEG, PNG, WebP, PDF, Office docs, and OS attributes on macOS, Linux, and Windows with a TUI and CLI.
-              </p>
+            <p class="project-card-desc">
+              Fast, zero-dependency metadata stripper for JPEG, PNG, WebP, PDF, Office docs, and OS attributes on macOS, Linux, and Windows.
+            </p>
+            <div class="tags">
+              <span class="tag">Go</span>
+              <span class="tag">TUI</span>
+              <span class="tag">Privacy</span>
             </div>
           </div>
         </a>
-        <a href="https://github.com/eemirhanzeyrek/portonf" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-card-row">
-            <div class="project-cover">
-              <img src="assets/images/projects/portonf.png" alt="portonf preview" width="3200" height="1800" loading="lazy">
+
+        <a href="https://github.com/eemirhanzeyrek/packtra" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-cover">
+            <img src="assets/images/projects/packtra.png" alt="packtra preview" width="1376" height="768" loading="lazy">
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <h3>packtra</h3>
+              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
             </div>
-            <div class="project-card-body">
-              <div class="project-card-top">
-                <div class="project-card-name-row">
-                  <h3>portonf</h3>
-                  <span class="badge">Open Source</span>
-                </div>
-                <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
-              </div>
-              <p class="project-card-desc">
-                Cross-platform Rust TUI to inspect active ports, detect developer projects, and safely stop processes.
-              </p>
+            <p class="project-card-desc">
+              A lightweight, cross-platform Rust TUI for monitoring live per-process network traffic (RX/TX) directly from your terminal.
+            </p>
+            <div class="tags">
+              <span class="tag">Rust</span>
+              <span class="tag">TUI</span>
+              <span class="tag">Network</span>
             </div>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="reveal" style="--i:5; margin-bottom: 16px;">
+      <div class="contact-cta">
+        <div>
+          <h2>Let's build something together.</h2>
+          <p>Open to new projects, collaborations, and engineering roles.</p>
+        </div>
+        <div class="contact-cta-actions">
+          <a href="mailto:contactemirhanzeyrek@gmail.com" class="btn btn-primary">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Get in touch
+          </a>
+          <button type="button" class="btn btn-ghost" id="copy-email" data-email="contactemirhanzeyrek@gmail.com" style="cursor: pointer;">
+            <svg id="copy-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <svg id="check-icon" style="display:none; color: var(--green);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span id="copy-label">Copy email</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -380,6 +637,30 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-email');
+      var copyIcon = document.getElementById('copy-icon');
+      var checkIcon = document.getElementById('check-icon');
+      var label = document.getElementById('copy-label');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var email = btn.getAttribute('data-email');
+        if (!email || !navigator.clipboard) return;
+        navigator.clipboard.writeText(email).then(function () {
+          copyIcon.style.display = 'none';
+          checkIcon.style.display = 'block';
+          label.textContent = 'Copied';
+          setTimeout(function () {
+            copyIcon.style.display = 'block';
+            checkIcon.style.display = 'none';
+            label.textContent = 'Copy email';
+          }, 1800);
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>

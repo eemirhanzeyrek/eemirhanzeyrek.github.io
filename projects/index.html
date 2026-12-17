@@ -30,83 +30,90 @@
   <script src="../assets/theme.js?v=3"></script>
 
   <style>
-    .project-cards {
-      display: flex;
-      flex-direction: column;
+    :root { --maxw: 840px; }
+    body { min-height: 100dvh; display: flex; flex-direction: column; }
+    main { flex: 1; width: 100%; }
+
+    .page-hero {
+      position: relative;
+      padding: 8px 0 0;
+      margin-bottom: 52px;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: -40px -24px auto -24px;
+      height: 320px;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.6;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.8vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+    .page-hero .lead {
+      color: var(--text-2);
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-top: 14px;
+      max-width: 600px;
+      text-align: justify;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
+    }
+    .project-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 14px;
     }
 
     .project-card {
-      display: block;
-      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--bg-elev);
       transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at 50% 0%, var(--glow), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .project-card > * { position: relative; z-index: 1; }
     .project-card:hover {
       border-color: var(--border-strong);
       background: var(--bg-elev-hover);
       transform: translateY(-2px);
     }
-
-    .project-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .project-card-name-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .project-card h2 {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .project-card-ext {
-      color: var(--text-3);
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      transition: transform .2s ease, color .2s ease;
-    }
-    .project-card:hover .project-card-ext {
-      color: var(--text);
-      transform: translate(2px, -2px);
-    }
-
-    .project-card-desc {
-      color: var(--text-2);
-      font-size: 14px;
-      line-height: 1.6;
-      margin-top: 10px;
-      text-align: justify;
-    }
-
-    .project-card-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .project-card-row {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+    .project-card:hover::before { opacity: 1; }
 
     .project-cover {
-      width: 196px;
-      flex-shrink: 0;
+      width: 100%;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg);
       aspect-ratio: 1376 / 768;
+      margin-bottom: 14px;
     }
     .project-cover img {
       width: 100%;
@@ -114,14 +121,54 @@
       object-fit: cover;
       transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .project-card:hover .project-cover img {
-      transform: scale(1.03);
+    .project-card:hover .project-cover img { transform: scale(1.03); }
+
+    .project-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+    .project-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .project-card h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .project-card-ext {
+      color: var(--text-3);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform .2s ease, color .2s ease;
+    }
+    .project-card:hover .project-card-ext {
+      color: var(--text);
+      transform: translate(2px, -2px);
+    }
+    .project-card-desc {
+      color: var(--text-2);
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-top: 8px;
+      flex: 1;
+      text-align: justify;
+    }
+    .project-card .tags { margin-top: 14px; }
+
+    @media (max-width: 760px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 560px) {
-      .project-card { padding: 18px; }
-      .project-card-row { flex-direction: column; align-items: stretch; gap: 14px; }
-      .project-cover { width: 100%; border-radius: 8px; }
+      .project-grid,
+      .project-grid.two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -129,9 +176,9 @@
 
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand">
+      <a href="../" class="nav-brand">
         <span>Emirhan Zeyrek</span>
-      </div>
+      </a>
       <div class="nav-links">
         <a href="../">Home</a>
         <a href="../apps/">Apps</a>
@@ -147,117 +194,129 @@
 
   <main class="container" style="padding-top: 48px;">
 
-    <header class="section-head reveal" style="--i:0">
-      <h1 class="section-title">Projects</h1>
-    </header>
+    <!-- HERO -->
+    <section class="page-hero reveal" style="--i:0;">
+      <h1>Projects</h1>
+      <p class="lead">
+        Open-source developer tools, terminal utilities, and AI agent workflows. Built for speed, simplicity, and real-world engineering problems.
+      </p>
+      <div class="actions">
+        <a href="https://github.com/eemirhanzeyrek" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </section>
 
-    <section class="project-cards" style="margin-bottom: 32px;">
+    <!-- OPEN SOURCE -->
+    <section class="reveal" style="--i:1; margin-bottom: 24px;">
+      <div class="section-head">
+        <h2 class="section-title">Open Source</h2>
+      </div>
 
-      <!-- PACKTRA -->
-      <a href="https://github.com/eemirhanzeyrek/packtra" target="_blank" rel="noopener noreferrer" class="project-card reveal" style="--i:1">
-        <div class="project-card-row">
+      <div class="project-grid">
+        <a href="https://github.com/eemirhanzeyrek/zedev-skill" target="_blank" rel="noopener noreferrer" class="project-card">
           <div class="project-cover">
-            <img src="../assets/images/projects/packtra.png" alt="packtra preview" width="1376" height="768" loading="eager">
+            <img src="../assets/images/projects/zedev-skill.jpg" alt="zedev-skill preview" width="1376" height="768" loading="eager">
           </div>
           <div class="project-card-body">
             <div class="project-card-top">
-              <div class="project-card-name-row">
-                <h2>packtra</h2>
-                <span class="badge">Open Source</span>
-              </div>
-              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
-            </div>
-            <p class="project-card-desc">
-              A lightweight, cross-platform Rust TUI for monitoring live per-process network traffic (RX/TX) directly from your terminal.
-            </p>
-          </div>
-        </div>
-      </a>
-
-      <!-- UNTAG -->
-      <a href="https://github.com/eemirhanzeyrek/untag" target="_blank" rel="noopener noreferrer" class="project-card reveal" style="--i:2">
-        <div class="project-card-row">
-          <div class="project-cover">
-            <img src="../assets/images/projects/untag.jpg" alt="untag preview" width="1376" height="768" loading="lazy">
-          </div>
-          <div class="project-card-body">
-            <div class="project-card-top">
-              <div class="project-card-name-row">
-                <h2>untag</h2>
-                <span class="badge">Open Source</span>
-              </div>
-              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
-            </div>
-            <p class="project-card-desc">
-              Fast, zero-dependency metadata stripper for JPEG, PNG, WebP, PDF, Office docs, and OS attributes on macOS, Linux, and Windows with a TUI and CLI.
-            </p>
-          </div>
-        </div>
-      </a>
-
-      <!-- PORTONF -->
-      <a href="https://github.com/eemirhanzeyrek/portonf" target="_blank" rel="noopener noreferrer" class="project-card reveal" style="--i:3">
-        <div class="project-card-row">
-          <div class="project-cover">
-            <img src="../assets/images/projects/portonf.png" alt="portonf preview" width="3200" height="1800" loading="lazy">
-          </div>
-          <div class="project-card-body">
-            <div class="project-card-top">
-              <div class="project-card-name-row">
-                <h2>portonf</h2>
-                <span class="badge">Open Source</span>
-              </div>
-              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
-            </div>
-            <p class="project-card-desc">
-              Cross-platform Rust TUI to inspect active ports, detect developer projects, and safely stop processes.
-            </p>
-          </div>
-        </div>
-      </a>
-
-      <!-- ZEDEV-SKILL -->
-      <a href="https://github.com/eemirhanzeyrek/zedev-skill" target="_blank" rel="noopener noreferrer" class="project-card reveal" style="--i:4">
-        <div class="project-card-row">
-          <div class="project-cover">
-            <img src="../assets/images/projects/zedev-skill.jpg" alt="zedev-skill preview" width="1376" height="768" loading="lazy">
-          </div>
-          <div class="project-card-body">
-            <div class="project-card-top">
-              <div class="project-card-name-row">
-                <h2>zedev-skill</h2>
-                <span class="badge">Open Source</span>
-              </div>
+              <h3>zedev-skill</h3>
               <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
             </div>
             <p class="project-card-desc">
               Design, build, and ship without rejections. Universal UI/UX, clean code, and automated App Store, Play, and Web pre-flight audits for AI coding agents.
             </p>
+            <div class="tags">
+              <span class="tag">AI Agents</span>
+              <span class="tag">UI/UX</span>
+              <span class="tag">Store Audits</span>
+            </div>
           </div>
-        </div>
-      </a>
+        </a>
 
-      <!-- CLASSIFICATION APP WITH MATLAB -->
-      <a href="https://github.com/eemirhanzeyrek/matlab-image-classification" target="_blank" rel="noopener noreferrer" class="project-card reveal" style="--i:5">
-        <div class="project-card-row">
+        <a href="https://github.com/eemirhanzeyrek/untag" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-cover">
+            <img src="../assets/images/projects/untag.jpg" alt="untag preview" width="1376" height="768" loading="lazy">
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <h3>untag</h3>
+              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
+            </div>
+            <p class="project-card-desc">
+              Fast, zero-dependency metadata stripper for JPEG, PNG, WebP, PDF, Office docs, and OS attributes on macOS, Linux, and Windows.
+            </p>
+            <div class="tags">
+              <span class="tag">Go</span>
+              <span class="tag">TUI</span>
+              <span class="tag">Privacy</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://github.com/eemirhanzeyrek/packtra" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-cover">
+            <img src="../assets/images/projects/packtra.png" alt="packtra preview" width="1376" height="768" loading="lazy">
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <h3>packtra</h3>
+              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
+            </div>
+            <p class="project-card-desc">
+              A lightweight, cross-platform Rust TUI for monitoring live per-process network traffic (RX/TX) directly from your terminal.
+            </p>
+            <div class="tags">
+              <span class="tag">Rust</span>
+              <span class="tag">TUI</span>
+              <span class="tag">Network</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="project-grid two-col">
+        <a href="https://github.com/eemirhanzeyrek/portonf" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-cover">
+            <img src="../assets/images/projects/portonf.png" alt="portonf preview" width="3200" height="1800" loading="lazy">
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <h3>portonf</h3>
+              <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
+            </div>
+            <p class="project-card-desc">
+              Cross-platform Rust TUI to inspect active ports, detect developer projects, and safely stop processes.
+            </p>
+            <div class="tags">
+              <span class="tag">Rust</span>
+              <span class="tag">TUI</span>
+              <span class="tag">DevTools</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://github.com/eemirhanzeyrek/matlab-image-classification" target="_blank" rel="noopener noreferrer" class="project-card">
           <div class="project-cover">
             <img src="../assets/images/projects/matlab-image-classification.jpg" alt="matlab-image-classification preview" width="1376" height="768" loading="lazy">
           </div>
           <div class="project-card-body">
             <div class="project-card-top">
-              <div class="project-card-name-row">
-                <h2>matlab-image-classification</h2>
-                <span class="badge">Open Source</span>
-              </div>
+              <h3>matlab-image-classification</h3>
               <svg class="project-card-ext" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></svg>
             </div>
             <p class="project-card-desc">
               Image classification app in MATLAB featuring a custom CNN, AlexNet transfer learning, preprocessing utilities, and a GUI for model inference.
             </p>
+            <div class="tags">
+              <span class="tag">MATLAB</span>
+              <span class="tag">CNN</span>
+              <span class="tag">Deep Learning</span>
+            </div>
           </div>
-        </div>
-      </a>
-
+        </a>
+      </div>
     </section>
 
   </main>

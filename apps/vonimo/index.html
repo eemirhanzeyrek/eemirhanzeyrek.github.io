@@ -26,6 +26,53 @@
   <script src="../../assets/theme.js?v=3"></script>
 
   <style>
+    :root { --maxw: 840px; }
+    body { min-height: 100dvh; display: flex; flex-direction: column; }
+    main { flex: 1; width: 100%; }
+
+    .app-hero {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .app-hero::before {
+      content: '';
+      position: absolute;
+      inset: -40px -24px auto -24px;
+      height: 340px;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 64px;
+    }
+    .stat-cell {
+      background: var(--bg);
+      padding: 16px 18px;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
     .back-link {
       display: inline-flex;
       align-items: center;
@@ -117,24 +164,59 @@
     /* Feature highlights grid */
     .feature-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
     .feature-item {
-      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 20px;
-      transition: background .15s;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
-    .feature-item:hover { background: var(--bg-elev); }
+    .feature-item::before,
+    .pro-card::before,
+    .resource-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at 50% 0%, var(--glow), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .feature-item > *,
+    .pro-card > *,
+    .resource-card > * { position: relative; z-index: 1; }
+    .feature-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elev-hover);
+      transform: translateY(-2px);
+    }
+    .feature-item:hover::before,
+    .pro-card:hover::before,
+    .resource-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .feature-icon svg { width: 17px; height: 17px; }
     .feature-item h3 {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       margin-bottom: 6px;
     }
     .feature-item p {
@@ -146,15 +228,22 @@
 
     /* Pricing callout card */
     .pro-card {
-      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+      padding: 24px 26px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 16px;
       background: var(--bg-elev);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .pro-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elev-hover);
     }
     .pro-card-text { flex: 1; min-width: 240px; }
     .pro-pill {
@@ -185,19 +274,22 @@
       gap: 10px;
     }
     .resource-card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      padding: 16px 18px;
+      padding: 18px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 16px;
       background: var(--bg-elev);
-      transition: border-color .15s, background .15s;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
     .resource-card:hover {
       border-color: var(--border-strong);
       background: var(--bg-elev-hover);
+      transform: translateY(-2px);
     }
     .resource-top {
       display: flex;
@@ -282,7 +374,12 @@
       backdrop-filter: blur(10px);
     }
 
+    @media (max-width: 760px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 560px) {
+      .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 52px; }
       .app-hero-head { gap: 14px; }
       .app-hero-icon { width: 62px; height: 62px; border-radius: 15px; }
       .app-gallery img { height: 270px; border-radius: 16px; }
@@ -298,9 +395,9 @@
 
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand">
+      <a href="../../" class="nav-brand">
         <span>Emirhan Zeyrek</span>
-      </div>
+      </a>
       <div class="nav-links">
         <a href="../../">Home</a>
         <a href="../" aria-current="page">Apps</a>
@@ -317,7 +414,7 @@
   <main class="container" style="padding-top: 48px;">
 
     <!-- HERO -->
-    <section class="reveal" style="--i:0">
+    <section class="app-hero reveal" style="--i:0">
       <a href="../" class="back-link">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         Back to Apps
@@ -347,8 +444,28 @@
       </div>
     </section>
 
+    <!-- STATS -->
+    <div class="stats reveal" style="--i:1;">
+      <div class="stat-cell">
+        <div class="stat-num">1,200+</div>
+        <div class="stat-label">CEFR A1-C2 words</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Trackers or ads</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Offline &amp; native audio</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">1x</div>
+        <div class="stat-label">Lifetime Pro</div>
+      </div>
+    </div>
+
     <!-- SCREENSHOTS -->
-    <section class="reveal" style="--i:1">
+    <section class="reveal" style="--i:2">
       <div class="section-head">
         <h2 class="section-title">Screenshots</h2>
         <span class="section-title" style="font-size: 12px;">Click to zoom</span>
@@ -367,32 +484,50 @@
     </section>
 
     <!-- KEY FEATURES -->
-    <section class="reveal" style="--i:2">
+    <section class="reveal" style="--i:3">
       <div class="section-head">
         <h2 class="section-title">Highlights</h2>
       </div>
       <div class="feature-grid">
         <div class="feature-item">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          </div>
           <h3>1,200+ Curated CEFR Words</h3>
           <p>Structured vocabulary across all 6 CEFR levels (A1 to C2) with phonetic guides, definitions, and example sentences, plus 200 free essential words.</p>
         </div>
         <div class="feature-item">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          </div>
           <h3>Dynamic Practice Modes</h3>
           <p>Train with Smart Flashcards, Survival and Sprint quiz runs, flexible pace options (4s to Untimed), and dedicated &ldquo;Weak Words&rdquo; reinforcement.</p>
         </div>
         <div class="feature-item">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+          </div>
           <h3>100% Offline &amp; Native Audio</h3>
           <p>Study anywhere without internet. Word pronunciations are synthesized directly on-device via Apple&rsquo;s native AVSpeechSynthesizer.</p>
         </div>
         <div class="feature-item">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/></svg>
+          </div>
           <h3>Zero Data Collection</h3>
           <p>No account required, no analytics SDKs, and zero tracking. Your quiz history, streaks, and mastery records stay locally on your iPhone via SwiftData.</p>
         </div>
         <div class="feature-item">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.8-7.9A5.5 5.5 0 0117 9.5a3.5 3.5 0 01.5 6.9H7z"/></svg>
+          </div>
           <h3>Private iCloud Sync</h3>
           <p>Optionally sync mastered words, quiz history, streaks, and saved favorites across devices through your encrypted personal Apple iCloud container.</p>
         </div>
         <div class="feature-item">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
           <h3>Local Reminders &amp; JSON Export</h3>
           <p>Customizable on-device study reminders via UserNotifications without push servers, plus instant JSON backup export anytime.</p>
         </div>
@@ -400,7 +535,7 @@
     </section>
 
     <!-- PRICING PHILOSOPHY -->
-    <section class="reveal" style="--i:3">
+    <section class="reveal" style="--i:4">
       <div class="section-head">
         <h2 class="section-title">Vonimo Pro</h2>
       </div>
@@ -417,7 +552,7 @@
     </section>
 
     <!-- RESOURCES & LEGAL -->
-    <section class="reveal" style="--i:4; margin-bottom: 32px;">
+    <section class="reveal" style="--i:5; margin-bottom: 32px;">
       <div class="section-head">
         <h2 class="section-title">Resources &amp; Legal</h2>
       </div>

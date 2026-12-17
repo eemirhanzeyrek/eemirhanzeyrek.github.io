@@ -30,61 +30,106 @@
   <script src="../assets/theme.js?v=3"></script>
 
   <style>
-    .app-cards {
-      display: flex;
-      flex-direction: column;
+    :root { --maxw: 840px; }
+    body { min-height: 100dvh; display: flex; flex-direction: column; }
+    main { flex: 1; width: 100%; }
+
+    .page-hero {
+      position: relative;
+      padding: 8px 0 0;
+      margin-bottom: 52px;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: -40px -24px auto -24px;
+      height: 320px;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.6;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.8vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+    .page-hero .lead {
+      color: var(--text-2);
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-top: 14px;
+      max-width: 600px;
+      text-align: justify;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
+    }
+    .app-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .app-card {
-      display: block;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       padding: 22px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--bg-elev);
       transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
+    .app-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at 50% 0%, var(--glow), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .app-card > * { position: relative; z-index: 1; }
     .app-card:hover {
       border-color: var(--border-strong);
       background: var(--bg-elev-hover);
       transform: translateY(-2px);
     }
+    .app-card:hover::before { opacity: 1; }
 
     .app-card-top {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
     .app-card-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 15px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
       object-fit: cover;
-      box-shadow: 0 0 0 1px var(--border), 0 6px 20px rgba(0, 0, 0, .22);
+      box-shadow: 0 0 0 1px var(--border), 0 6px 18px rgba(0, 0, 0, .18);
       flex-shrink: 0;
     }
     .app-card-titles { flex: 1; min-width: 0; }
-    .app-card-name-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .app-card-titles h2 {
-      font-size: 18px;
+    .app-card-titles .badge { margin-top: 6px; }
+    .app-card-titles h3 {
+      font-size: 17px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
-    .app-card-sub {
-      color: var(--text-3);
-      font-size: 13.5px;
-      margin-top: 2px;
-    }
     .app-card-arrow {
       color: var(--text-3);
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
       transition: transform .2s ease, color .2s ease;
     }
@@ -92,18 +137,25 @@
       color: var(--text);
       transform: translateX(3px);
     }
-
     .app-card-desc {
       color: var(--text-2);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.6;
       margin-top: 14px;
+      flex: 1;
       text-align: justify;
+    }
+    .app-card .tags { margin-top: 14px; }
+
+    @media (max-width: 760px) {
+      .app-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 560px) {
+      .app-grid,
+      .app-grid.two-col { grid-template-columns: 1fr; }
       .app-card { padding: 18px; }
-      .app-card-icon { width: 52px; height: 52px; border-radius: 13px; }
+      .app-card-icon { width: 50px; height: 50px; border-radius: 12px; }
       .app-card-arrow { display: none; }
     }
   </style>
@@ -112,9 +164,9 @@
 
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand">
+      <a href="../" class="nav-brand">
         <span>Emirhan Zeyrek</span>
-      </div>
+      </a>
       <div class="nav-links">
         <a href="../">Home</a>
         <a href="./" aria-current="page">Apps</a>
@@ -130,102 +182,129 @@
 
   <main class="container" style="padding-top: 48px;">
 
-    <header class="section-head reveal" style="--i:0">
-      <h1 class="section-title">Apps</h1>
-    </header>
+    <!-- HERO -->
+    <section class="page-hero reveal" style="--i:0;">
+      <h1>Apps</h1>
+      <p class="lead">
+        Offline-first native iOS apps built with Swift and SwiftUI. Designed for speed, everyday utility, and complete on-device privacy with zero ads or tracking.
+      </p>
+      <div class="actions">
+        <a href="https://apps.apple.com/us/developer/emirhan-zeyrek/id6822862891" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+          View on App Store
+        </a>
+      </div>
+    </section>
 
-    <section class="app-cards" style="margin-bottom: 32px;">
+    <!-- ON THE APP STORE -->
+    <section class="reveal" style="--i:1;">
+      <div class="section-head">
+        <h2 class="section-title">On the App Store</h2>
+      </div>
+      <div class="app-grid">
+        <a href="subsoi/" class="app-card">
+          <div class="app-card-top">
+            <img src="../assets/images/apps/subsoi/subsoi-icon.jpg" alt="Subsoi icon" class="app-card-icon" width="56" height="56">
+            <div class="app-card-titles">
+              <h3>Subsoi</h3>
+              <span class="badge"><span class="dot"></span>App Store</span>
+            </div>
+            <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <p class="app-card-desc">
+            Manage and optimize recurring expenses in one clean place with smart renewal alerts, spending insights, private iCloud Sync, and 100% on-device privacy.
+          </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">Renewal Alerts</span>
+            <span class="tag">iCloud Sync</span>
+          </div>
+        </a>
 
-      <!-- CHESSIY -->
-      <a href="chessiy/" class="app-card reveal" style="--i:1">
-        <div class="app-card-top">
-          <img src="../assets/images/apps/chessiy/chessiy-icon.png?v=2" alt="Chessiy icon" class="app-card-icon" width="60" height="60">
-          <div class="app-card-titles">
-            <div class="app-card-name-row">
-              <h2>Chessiy</h2>
+        <a href="vonimo/" class="app-card">
+          <div class="app-card-top">
+            <img src="../assets/images/apps/vonimo/vonimo-icon.png" alt="Vonimo icon" class="app-card-icon" width="56" height="56">
+            <div class="app-card-titles">
+              <h3>Vonimo</h3>
+              <span class="badge"><span class="dot"></span>App Store</span>
+            </div>
+            <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <p class="app-card-desc">
+            Master 1,200+ curated words across CEFR levels A1 to C2 with Smart Flashcards, Survival &amp; Sprint modes, offline native pronunciations, and private iCloud Sync.
+          </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">CEFR A1-C2</span>
+            <span class="tag">iCloud Sync</span>
+          </div>
+        </a>
+
+        <a href="nuaclo/" class="app-card">
+          <div class="app-card-top">
+            <img src="../assets/images/apps/nuaclo/nuaclo-icon.png" alt="Nuaclo icon" class="app-card-icon" width="56" height="56">
+            <div class="app-card-titles">
+              <h3>Nuaclo</h3>
+              <span class="badge"><span class="dot"></span>App Store</span>
+            </div>
+            <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <p class="app-card-desc">
+            Offline-first photo privacy and redaction app to hide sensitive details with Vision smart detection, strip hidden EXIF and GPS metadata, and add custom watermarks on-device.
+          </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">Offline-First</span>
+            <span class="tag">Zero Tracking</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- IN REVIEW -->
+    <section class="reveal" style="--i:2; margin-bottom: 24px;">
+      <div class="section-head">
+        <h2 class="section-title">In Review</h2>
+      </div>
+      <div class="app-grid two-col">
+        <a href="chessiy/" class="app-card">
+          <div class="app-card-top">
+            <img src="../assets/images/apps/chessiy/chessiy-icon.png?v=2" alt="Chessiy icon" class="app-card-icon" width="56" height="56">
+            <div class="app-card-titles">
+              <h3>Chessiy</h3>
               <span class="badge"><span class="dot amber"></span>In Review</span>
             </div>
-            <div class="app-card-sub">Offline Chess</div>
+            <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
-          <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </div>
-        <p class="app-card-desc">
-          100% offline-first chess app with a FIDE-compliant rules engine, 3-level on-device AI, local Pass &amp; Play, handcrafted character themes, and zero ads or tracking.
-        </p>
-      </a>
-
-      <!-- NUACLO -->
-      <a href="nuaclo/" class="app-card reveal" style="--i:2">
-        <div class="app-card-top">
-          <img src="../assets/images/apps/nuaclo/nuaclo-icon.png" alt="Nuaclo icon" class="app-card-icon" width="60" height="60">
-          <div class="app-card-titles">
-            <div class="app-card-name-row">
-              <h2>Nuaclo</h2>
-              <span class="badge"><span class="dot"></span>App Store</span>
-            </div>
-            <div class="app-card-sub">Photo Privacy</div>
+          <p class="app-card-desc">
+            100% offline-first chess app with a FIDE-compliant rules engine, 3-level on-device AI, local Pass &amp; Play, handcrafted character themes, and zero ads or tracking.
+          </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">FIDE Engine</span>
+            <span class="tag">On-Device AI</span>
           </div>
-          <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </div>
-        <p class="app-card-desc">
-          Offline-first photo privacy and redaction app to hide sensitive details with Vision smart detection, strip hidden EXIF and GPS metadata, and add custom watermarks on-device.
-        </p>
-      </a>
+        </a>
 
-      <!-- MECOFI -->
-      <a href="mecofi/" class="app-card reveal" style="--i:3">
-        <div class="app-card-top">
-          <img src="../assets/images/apps/mecofi/mecofi-icon.jpg" alt="Mecofi icon" class="app-card-icon" width="60" height="60">
-          <div class="app-card-titles">
-            <div class="app-card-name-row">
-              <h2>Mecofi</h2>
+        <a href="mecofi/" class="app-card">
+          <div class="app-card-top">
+            <img src="../assets/images/apps/mecofi/mecofi-icon.jpg" alt="Mecofi icon" class="app-card-icon" width="56" height="56">
+            <div class="app-card-titles">
+              <h3>Mecofi</h3>
               <span class="badge"><span class="dot amber"></span>In Review</span>
             </div>
-            <div class="app-card-sub">File &amp; Media Converter</div>
+            <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
-          <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </div>
-        <p class="app-card-desc">
-          All-in-one offline utility to convert images (HEIC, PNG, JPEG, WebP), compress videos, scan documents to PDF, and protect files inside a biometric local Vault.
-        </p>
-      </a>
-
-      <!-- VONIMO -->
-      <a href="vonimo/" class="app-card reveal" style="--i:4">
-        <div class="app-card-top">
-          <img src="../assets/images/apps/vonimo/vonimo-icon.png" alt="Vonimo icon" class="app-card-icon" width="60" height="60">
-          <div class="app-card-titles">
-            <div class="app-card-name-row">
-              <h2>Vonimo</h2>
-              <span class="badge"><span class="dot"></span>App Store</span>
-            </div>
-            <div class="app-card-sub">Vocabulary Builder</div>
+          <p class="app-card-desc">
+            All-in-one offline utility to convert images (HEIC, PNG, JPEG, WebP), compress videos, scan documents to PDF, and protect files inside a biometric local Vault.
+          </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">Media &amp; PDF</span>
+            <span class="tag">Local Vault</span>
           </div>
-          <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </div>
-        <p class="app-card-desc">
-          Master 1,200+ curated words across CEFR levels A1 to C2 with Smart Flashcards, Survival &amp; Sprint modes, offline native pronunciations, and private iCloud Sync.
-        </p>
-      </a>
-
-      <!-- SUBSOI -->
-      <a href="subsoi/" class="app-card reveal" style="--i:5">
-        <div class="app-card-top">
-          <img src="../assets/images/apps/subsoi/subsoi-icon.jpg" alt="Subsoi icon" class="app-card-icon" width="60" height="60">
-          <div class="app-card-titles">
-            <div class="app-card-name-row">
-              <h2>Subsoi</h2>
-              <span class="badge"><span class="dot"></span>App Store</span>
-            </div>
-            <div class="app-card-sub">Subscription Tracker</div>
-          </div>
-          <svg class="app-card-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </div>
-        <p class="app-card-desc">
-          Manage and optimize recurring expenses in one clean place with smart renewal alerts, spending insights, private iCloud Sync, and 100% on-device privacy.
-        </p>
-      </a>
-
+        </a>
+      </div>
     </section>
 
   </main>
