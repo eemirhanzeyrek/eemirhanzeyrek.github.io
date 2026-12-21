@@ -46,7 +46,7 @@
       <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Subsoi: Subscription Tracker</h1>
       <p class="text-lg md:text-xl font-semibold text-zinc-300">Privacy Policy</p>
       <div class="text-xs text-zinc-500 font-mono pt-1">
-        <span>Effective Date: October 2026</span> &bull; <span>Last Updated: November 2026</span>
+        <span>Effective Date: October 2026</span> &bull; <span>Last Updated: December 2026</span>
       </div>
     </header>
 
@@ -56,7 +56,7 @@
     <!-- SECTION: PRIVACY POLICY CONTENT -->
     <section class="space-y-6">
       <p class="text-sm md:text-base text-zinc-400 leading-relaxed">
-        At Subsoi, we believe privacy is a fundamental human right. Subsoi is engineered from the ground up to operate with zero surveillance and zero data collection.
+        At Subsoi, we believe privacy is a fundamental human right. Subsoi is engineered from the ground up to operate with zero surveillance and zero personal data collection.
       </p>
 
       <div class="space-y-6 text-sm md:text-base leading-relaxed">
@@ -73,9 +73,9 @@
         <div class="space-y-1.5">
           <h3 class="text-base md:text-lg font-semibold text-white">2. On-Device Storage &amp; End-to-End Private iCloud Sync</h3>
           <ul class="text-zinc-400 list-disc pl-5 space-y-1.5">
-            <li><strong>Local Storage:</strong> All subscriptions, categories, currencies, and card records reside strictly on your device via Apple SwiftData.</li>
-            <li><strong>Home Screen Widgets:</strong> Widgets read a local summary solely via an on-device Apple App Group container to display your spending, upcoming renewals, language, and currency preferences.</li>
-            <li><strong>iCloud Sync:</strong> If enabled, sync operations occur directly between your device and your personal Apple iCloud account (CloudKit Private Database). Your data is encrypted in transit and at rest by Apple. Nobody—including the developer—has access to your private iCloud data.</li>
+            <li><strong>Local Storage:</strong> All subscriptions, categories, currencies, notes, and card records reside strictly on your device via Apple SwiftData.</li>
+            <li><strong>Home Screen &amp; Lock Screen Widgets:</strong> Widgets read a local summary solely via an on-device Apple App Group container to display your spending, upcoming renewals, language, and currency preferences.</li>
+            <li><strong>iCloud Sync:</strong> If enabled, sync operations occur directly between your device and your personal Apple iCloud account (CloudKit Private Database). Your data is encrypted in transit and at rest by Apple. Nobody&mdash;including the developer&mdash;has access to your private iCloud data.</li>
           </ul>
         </div>
 
@@ -83,12 +83,20 @@
           <h3 class="text-base md:text-lg font-semibold text-white">3. No Third-Party Tracking &amp; No Analytics SDKs</h3>
           <ul class="text-zinc-400 list-disc pl-5 space-y-1.5">
             <li>Subsoi contains <strong>zero</strong> third-party advertising frameworks, tracking libraries, or analytics SDKs (e.g., no Firebase, no Google Analytics, no Facebook SDK).</li>
-            <li>In accordance with Apple&rsquo;s Privacy Manifest (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">PrivacyInfo.xcprivacy</span>), <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">NSPrivacyTracking</span> is set to <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">false</span>, and no tracking domains or collected data types are utilized. Only standard local user defaults are accessed for app preferences (theme, currency, language).</li>
+            <li>In accordance with Apple&rsquo;s Privacy Manifest (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">PrivacyInfo.xcprivacy</span>), <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">NSPrivacyTracking</span> is set to <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">false</span>, and no tracking domains or collected data types are utilized. Only standard local UserDefaults and App Group storage are accessed for app preferences (theme, currency, language, monthly budget, and cached exchange rates).</li>
           </ul>
         </div>
 
         <div class="space-y-1.5">
-          <h3 class="text-base md:text-lg font-semibold text-white">4. In-App Purchases &amp; Payment Security</h3>
+          <h3 class="text-base md:text-lg font-semibold text-white">4. Anonymous Exchange Rates</h3>
+          <ul class="text-zinc-400 list-disc pl-5 space-y-1.5">
+            <li>To support multi-currency conversion, Subsoi makes an anonymous HTTPS GET request at most once per day to a public exchange rate endpoint (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">open.er-api.com</span>) to download general USD-based currency rates.</li>
+            <li>No personal information, subscription details, account identifiers, or device identifiers are sent with this request. Rates are cached locally on your device, and built-in offline fallback rates are used whenever you are offline.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <h3 class="text-base md:text-lg font-semibold text-white">5. In-App Purchases &amp; Payment Security</h3>
           <ul class="text-zinc-400 list-disc pl-5 space-y-1.5">
             <li>All transactions are processed directly by Apple via <strong>StoreKit 2</strong>.</li>
             <li>We never see, process, or store your credit card numbers, billing addresses, or bank details. Payment processing is governed by Apple&rsquo;s Privacy Policy.</li>
@@ -96,24 +104,24 @@
         </div>
 
         <div class="space-y-1.5">
-          <h3 class="text-base md:text-lg font-semibold text-white">5. Biometric Security (Face ID / Touch ID)</h3>
+          <h3 class="text-base md:text-lg font-semibold text-white">6. Biometric Security (Face ID / Touch ID / Passcode)</h3>
           <ul class="text-zinc-400 list-disc pl-5 space-y-1.5">
-            <li>If you enable Biometric App Lock, authentication is performed locally by Apple&rsquo;s LocalAuthentication framework.</li>
+            <li>If you enable App Lock, authentication is performed locally by Apple&rsquo;s LocalAuthentication framework.</li>
             <li>Subsoi never has access to your biometric data or biometric keys.</li>
           </ul>
         </div>
 
         <div class="space-y-1.5">
-          <h3 class="text-base md:text-lg font-semibold text-white">6. Children&rsquo;s Privacy</h3>
+          <h3 class="text-base md:text-lg font-semibold text-white">7. Children&rsquo;s Privacy</h3>
           <p class="text-zinc-400 leading-relaxed">
             Subsoi does not collect any personal information from anyone, including children under the age of 13.
           </p>
         </div>
 
         <div class="space-y-1.5">
-          <h3 class="text-base md:text-lg font-semibold text-white">7. Changes to This Policy &amp; Contact</h3>
+          <h3 class="text-base md:text-lg font-semibold text-white">8. Changes to This Policy &amp; Contact</h3>
           <p class="text-zinc-400 leading-relaxed">
-            We may update our Privacy Policy if new features are added. However, our core commitment to zero data collection remains permanent. If you have any privacy-related inquiries, contact:
+            We may update our Privacy Policy if new features are added. However, our core commitment to zero personal data collection remains permanent. If you have any privacy-related inquiries, contact:
           </p>
           <p class="text-zinc-300 pt-2">
             &bull; <strong>Emirhan Zeyrek</strong> &mdash; <a href="mailto:contactemirhanzeyrek@gmail.com" class="underline hover:text-white transition">contactemirhanzeyrek@gmail.com</a>

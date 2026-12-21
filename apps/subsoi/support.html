@@ -46,7 +46,7 @@
       <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Subsoi: Subscription Tracker</h1>
       <p class="text-lg md:text-xl font-semibold text-zinc-300">Support &amp; FAQ</p>
       <div class="text-xs text-zinc-500 font-mono pt-1">
-        <span>Effective Date: October 2026</span> &bull; <span>Last Updated: November 2026</span>
+        <span>Effective Date: October 2026</span> &bull; <span>Last Updated: December 2026</span>
       </div>
     </header>
 
@@ -85,7 +85,7 @@
         <div class="space-y-1.5">
           <h3 class="text-base md:text-lg font-semibold text-white">1. How does Subsoi Pro work?</h3>
           <p class="text-zinc-400 leading-relaxed">
-            Subsoi Pro is a <strong>one-time lifetime purchase</strong> (&ldquo;Pay once, own forever&rdquo;). There are no recurring subscription fees or auto-renewals for the app itself. Upgrading unlocks unlimited subscriptions, unlimited payment cards, customizable renewal reminders, Face ID / Touch ID app lock, private iCloud Sync, and Home Screen widgets.
+            Subsoi Pro is a <strong>one-time lifetime purchase</strong> (&ldquo;Pay once, own forever&rdquo;) with Family Sharing support. There are no recurring subscription fees or auto-renewals for the app itself. Upgrading unlocks unlimited subscriptions, unlimited payment cards, customizable renewal and free trial reminders, Face ID / Touch ID / Passcode app lock, private iCloud Sync, and Home Screen &amp; Lock Screen widgets.
           </p>
         </div>
 
@@ -102,9 +102,10 @@
         <div class="space-y-1.5">
           <h3 class="text-base md:text-lg font-semibold text-white">3. How do I cancel or manage my third-party subscriptions?</h3>
           <p class="text-zinc-400 leading-relaxed">
-            Subsoi is a personal expense tracking, budgeting, and reminder tool. It <strong>does not directly charge or manage contracts with your service providers</strong> (such as Netflix, Spotify, iCloud, gym memberships, etc.).
+            Subsoi is a personal expense tracking, budgeting, and reminder tool. It <strong>does not directly charge or manage contracts with your service providers</strong> (such as streaming services, cloud storage, or gym memberships).
           </p>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
+            <li>You can optionally save a <strong>Cancellation URL</strong> on any subscription inside Subsoi for quick one-tap access to your provider&rsquo;s management page.</li>
             <li>To cancel an Apple-billed subscription, go to your iPhone <strong>Settings &gt; [Your Name / Apple ID] &gt; Subscriptions</strong>.</li>
             <li>For direct third-party services, please log in to the respective provider&rsquo;s website or app to cancel.</li>
           </ul>
@@ -113,22 +114,29 @@
         <div class="space-y-1.5">
           <h3 class="text-base md:text-lg font-semibold text-white">4. Where is my financial and subscription data stored?</h3>
           <p class="text-zinc-400 leading-relaxed">
-            All your data is stored locally on your device using Apple&rsquo;s native <strong>SwiftData</strong> framework. If you are a Pro user and choose to enable <strong>iCloud Sync</strong>, your data is encrypted and synced exclusively through your personal <strong>private Apple CloudKit container</strong>. We do not have servers, databases, or access to your financial records.
+            All your data is stored locally on your device using Apple&rsquo;s native <strong>SwiftData</strong> framework. If you are a Pro user and choose to enable <strong>iCloud Sync</strong>, your subscriptions and cards are encrypted and synced exclusively through your personal <strong>private Apple CloudKit container</strong>. (Note: When enabling iCloud Sync for the first time or on a new device, close and reopen Subsoi once to activate syncing.) We do not operate servers, databases, or have access to your financial records.
           </p>
         </div>
 
         <div class="space-y-1.5">
-          <h3 class="text-base md:text-lg font-semibold text-white">5. How do renewal reminders work?</h3>
+          <h3 class="text-base md:text-lg font-semibold text-white">5. How does multi-currency conversion work?</h3>
           <p class="text-zinc-400 leading-relaxed">
-            Reminders are scheduled <strong>entirely on your local device</strong> using Apple&rsquo;s UserNotifications framework and are delivered in your selected app language. Subsoi does not use external push servers.
+            Subsoi supports <strong>24 currencies</strong> and lets you assign an individual currency to each subscription (free for all users). Totals, charts, budgets, and calendar summaries are automatically converted into your selected reporting currency using daily, anonymous exchange rates fetched without sending any personal or device data. Built-in offline fallback rates ensure conversions always work even without an internet connection.
           </p>
         </div>
 
         <div class="space-y-1.5">
-          <h3 class="text-base md:text-lg font-semibold text-white">6. How can I export or permanently delete my data?</h3>
+          <h3 class="text-base md:text-lg font-semibold text-white">6. How do renewal &amp; free trial reminders work?</h3>
+          <p class="text-zinc-400 leading-relaxed">
+            Reminders are scheduled <strong>entirely on your local device</strong> using Apple&rsquo;s UserNotifications framework, delivered at 9:00 AM local time in your selected app language (including dedicated alerts before free trials end). Subsoi does not use external push servers.
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h3 class="text-base md:text-lg font-semibold text-white">7. How can I export or permanently delete my data?</h3>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
             <li><strong>Export:</strong> Go to <strong>Settings &gt; Data &amp; Sync &gt; Export Data (CSV)</strong> to generate a standard spreadsheet file (free for all users).</li>
-            <li><strong>Delete:</strong> Go to <strong>Settings &gt; Data &amp; Sync &gt; Delete All Data</strong> to permanently erase all stored subscriptions, cards, and preferences from your device.</li>
+            <li><strong>Delete:</strong> Go to <strong>Settings &gt; Data &amp; Sync &gt; Delete All Data</strong> to permanently erase all stored subscriptions and payment cards from your device.</li>
           </ul>
         </div>
 
