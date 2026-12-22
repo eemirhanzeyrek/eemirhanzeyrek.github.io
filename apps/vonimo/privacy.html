@@ -46,7 +46,7 @@
       <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Vonimo: Vocabulary Builder</h1>
       <p class="text-lg md:text-xl font-semibold text-zinc-300">Privacy Policy</p>
       <div class="text-xs text-zinc-500 font-mono pt-1">
-        <span>Effective Date: October 2026</span> &bull; <span>Last Updated: November 2026</span>
+        <span>Effective Date: October 2026</span> &bull; <span>Last Updated: December 2026</span>
       </div>
     </header>
 
@@ -70,12 +70,13 @@
         </ul>
       </div>
 
-      <!-- 2. ON-DEVICE STORAGE & END-TO-END PRIVATE ICLOUD SYNC -->
+      <!-- 2. ON-DEVICE STORAGE, WIDGETS & PRIVATE ICLOUD SYNC -->
       <div class="space-y-1.5">
-        <h2 class="text-base md:text-lg font-semibold text-white">2. On-Device Storage &amp; End-to-End Private iCloud Sync</h2>
+        <h2 class="text-base md:text-lg font-semibold text-white">2. On-Device Storage, Widgets &amp; Private iCloud Sync</h2>
         <ul class="text-zinc-400 list-disc pl-5 space-y-1.5">
-          <li><strong>Local Storage:</strong> All vocabulary mastery levels, quiz history, learning streaks, and saved favorites reside strictly on your device via Apple SwiftData.</li>
-          <li><strong>iCloud Sync:</strong> If enabled, sync operations occur directly between your device and your personal Apple iCloud account (CloudKit Private Database / Ubiquity Container). Your data is encrypted in transit and at rest by Apple. Nobody—including the developer—has access to your private iCloud data or learning records.</li>
+          <li><strong>Local Storage:</strong> All vocabulary mastery levels, spaced repetition schedules, quiz history, learning streaks, and saved favorites reside strictly on your device via Apple SwiftData.</li>
+          <li><strong>Home Screen Widgets:</strong> Vonimo&rsquo;s Home Screen Widgets read a local summary of your streak, daily goal, and 12-week activity strictly on your device via a private Apple App Group. No widget data is ever transmitted to external servers.</li>
+          <li><strong>iCloud Sync:</strong> If enabled by Pro users, sync operations occur directly between your device and your personal Apple iCloud account (iCloud Key-Value Store and private iCloud Drive container). Your data is encrypted in transit and at rest by Apple. Nobody&mdash;including the developer&mdash;has access to your private iCloud data or learning records.</li>
         </ul>
       </div>
 
@@ -101,7 +102,7 @@
       <div class="space-y-1.5">
         <h2 class="text-base md:text-lg font-semibold text-white">5. On-Device Audio &amp; Local Notifications</h2>
         <ul class="text-zinc-400 list-disc pl-5 space-y-1.5">
-          <li>Word pronunciations are synthesized directly on your device using Apple&rsquo;s native <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">AVSpeechSynthesizer</span>. Vonimo does not request microphone permissions and does not record, capture, or analyze audio.</li>
+          <li>Word pronunciations, example sentences, 0.7x slow playback, and Listening Mode audio are synthesized directly on your device using Apple&rsquo;s native <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">AVSpeechSynthesizer</span>. Vonimo does not request microphone permissions and does not record, capture, or analyze audio.</li>
           <li>Daily study reminders are scheduled strictly on your local device via Apple&rsquo;s UserNotifications framework without external push servers or background tracking.</li>
         </ul>
       </div>
