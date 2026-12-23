@@ -90,13 +90,12 @@
           </p>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
             <li><strong>Unlimited Document Scanner:</strong> Scan multi-page documents and receipts without the 3-page limit.</li>
-            <li><strong>Unlimited Photos to PDF:</strong> Convert unlimited photos into clean, consolidated PDF files.</li>
+            <li><strong>Unlimited Photos to PDF:</strong> Convert unlimited photos into clean A4 PDF files with customizable margins, drag-and-drop reordering, and page rotation.</li>
             <li><strong>Batch Image Conversion:</strong> Convert multiple images simultaneously with no batch caps.</li>
             <li><strong>Next-Gen Formats:</strong> Output images to JPEG, PNG, and modern HEIC (with WebP supported as an input format, since WebP encoding is read-only on iOS).</li>
-            <li><strong>Video Compression:</strong> Shrink video file sizes with presets for Sharing, 720p HD, and 1080p Full HD.</li>
+            <li><strong>Video Compression:</strong> Shrink video file sizes with presets for Sharing (Compact), 720p HD, and 1080p Full HD.</li>
             <li><strong>Biometric Vault Lock:</strong> Secure your private files and processed media with Face ID / Touch ID.</li>
-            <li><strong>Private iCloud Sync:</strong> Keep your processed files and metadata seamlessly synced across your Apple devices.</li>
-            <li><strong>Complete ZIP Vault Export:</strong> Back up or export your entire Vault archive in a single tap.</li>
+            <li><strong>Private iCloud Sync:</strong> Keep your processed files seamlessly synced across your Apple devices.</li>
           </ul>
         </div>
 
@@ -106,8 +105,8 @@
           <p class="text-zinc-400 leading-relaxed">If you reinstall the app or set up a new Apple device:</p>
           <ol class="text-zinc-300 list-decimal pl-5 space-y-1.5 leading-relaxed">
             <li>Open <strong>Mecofi</strong> and tap the <strong>Settings</strong> tab.</li>
-            <li>Tap the <strong>Mecofi Pro</strong> banner (or access the Paywall sheet).</li>
-            <li>Tap <strong>&ldquo;Restore Purchases&rdquo;</strong> at the top or bottom of the screen.</li>
+            <li>Tap the <strong>Mecofi Pro</strong> banner to open the Paywall.</li>
+            <li>Tap <strong>&ldquo;Restore Purchases&rdquo;</strong> at the bottom of the screen.</li>
           </ol>
           <p class="text-zinc-400 leading-relaxed pt-1">
             Apple StoreKit 2 will securely validate your previous transaction against your Apple ID and restore your lifetime access immediately without recharging you.
@@ -121,7 +120,7 @@
             No. Mecofi is engineered with a <strong>100% offline, on-device architecture</strong>:
           </p>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
-            <li>All conversions (photos, PDFs, documents, audio extraction, video compression) run locally using Apple&rsquo;s high-performance native frameworks (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">AVFoundation</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">Core Image</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">ImageIO</span>, and <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">VisionKit</span>).</li>
+            <li>All conversions (photos, PDFs, documents, audio extraction, video compression) run locally using Apple&rsquo;s native frameworks (<span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">AVFoundation</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">Core Image</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">ImageIO</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">WebKit</span>, and <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">VisionKit</span>).</li>
             <li>Your documents, photos, audio files, and videos <strong>never</strong> leave your device unless you explicitly enable optional iCloud Sync, which backs them up solely to your personal Apple iCloud account.</li>
             <li>We do not operate external processing servers, cloud transcoding APIs, or third-party tracking databases.</li>
           </ul>
@@ -131,21 +130,22 @@
         <div class="space-y-1.5">
           <h3 class="text-base md:text-lg font-semibold text-white">4. Where are my converted and scanned files stored?</h3>
           <p class="text-zinc-400 leading-relaxed">
-            All processed files are securely stored inside your device&rsquo;s isolated local app sandbox (accessible through the in-app <strong>Vault</strong> tab).
+            All processed files are securely stored inside your device&rsquo;s isolated local app sandbox (accessible through the in-app <strong>Vault</strong> tab, with List and Grid views, search, sorting, and instant previews).
           </p>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
-            <li>If you are a Pro user and choose to enable <strong>iCloud Sync</strong>, your data is encrypted and synced exclusively through your personal, private Apple iCloud Drive container tied to your own Apple ID.</li>
+            <li>If you are a Pro user and choose to enable <strong>iCloud Sync</strong>, your files are synced exclusively through your personal, private Apple iCloud Drive container tied to your own Apple ID.</li>
             <li>Nobody&mdash;including the developer&mdash;has access to your documents, photos, or media files.</li>
           </ul>
         </div>
 
         <!-- 5. Supported Formats -->
         <div class="space-y-1.5">
-          <h3 class="text-base md:text-lg font-semibold text-white">5. What file formats does Mecofi support?</h3>
+          <h3 class="text-base md:text-lg font-semibold text-white">5. What file formats and iOS integrations does Mecofi support?</h3>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
-            <li><strong>Images:</strong> Convert images to JPEG, PNG, and HEIC with customizable compression quality (with WebP supported as an input format, since WebP encoding is read-only on iOS).</li>
-            <li><strong>Documents &amp; Scans:</strong> Apple VisionKit-powered multi-page scanner with automatic perspective correction, document edge detection, PDF generation, and Office Document conversion (Word, Excel, and PowerPoint files to PDF).</li>
-            <li><strong>Media &amp; Audio:</strong> Extract crystal-clear audio tracks (M4A) from videos, or compress MP4/MOV videos with customizable bitrate presets.</li>
+            <li><strong>Images:</strong> Convert images to JPEG, PNG, and HEIC with customizable compression quality (with WebP supported as an input format).</li>
+            <li><strong>Documents &amp; Scans:</strong> Apple VisionKit-powered multi-page scanner with automatic perspective correction, page rotation, PDF generation, and Office/Text Document conversion (Word, Excel, PowerPoint, RTF, and TXT to A4 PDF).</li>
+            <li><strong>Media &amp; Audio:</strong> Extract crystal-clear audio tracks (M4A) from videos, or compress MP4/MOV videos with preset quality options.</li>
+            <li><strong>iOS Integrations:</strong> Open files directly in Mecofi from Files, Mail, Safari, or WhatsApp via <strong>Open In Mecofi</strong>, and launch tools instantly using Siri Shortcuts / Apple Shortcuts.</li>
           </ul>
         </div>
 
@@ -153,8 +153,8 @@
         <div class="space-y-1.5">
           <h3 class="text-base md:text-lg font-semibold text-white">6. How can I export or permanently delete my data?</h3>
           <ul class="text-zinc-300 list-disc pl-5 space-y-1.5 leading-relaxed pt-1">
-            <li><strong>Export Vault Data:</strong> Go to <strong>Settings &gt; Data &amp; Sync &gt; Export Vault Data</strong> to package all your stored files into an uncompressed or standard <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">.zip</span> archive ready to share via AirDrop, Files, or Mail.</li>
-            <li><strong>Delete All Data:</strong> Go to <strong>Settings &gt; Data &amp; Sync &gt; Delete All Data</strong> to permanently erase all locally stored files, scanned documents, thumbnails, and database records from your device in one action.</li>
+            <li><strong>Export Vault Data:</strong> Go to <strong>Settings &gt; Data &amp; Sync &gt; Export Vault Data</strong> to package all your stored files into a standard <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">.zip</span> archive ready to share via AirDrop, Files, or Mail.</li>
+            <li><strong>Delete All Data:</strong> Go to <strong>Settings &gt; Data &amp; Sync &gt; Delete All Data</strong> to permanently erase all locally stored files, database records, and (if enabled) your synced iCloud Drive Vault files in one action.</li>
           </ul>
         </div>
 
